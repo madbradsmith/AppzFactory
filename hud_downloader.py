@@ -22,9 +22,11 @@ BOLD = "\033[1m"
 RESET = "\033[0m"
 
 REQUIRED_MODELS = [
-    "ltx_transformer_only_bf16.safetensors",
-    "ltx_video_vae_bf16.safetensors",
-    "ltx_audio_vae_bf16.safetensors",
+    "ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+    "LTX2_video_vae_bf16.safetensors",
+    "LTX2_audio_vae_bf16.safetensors",
+    "gemma_3_12B_it_fp8_scaled.safetensors",
+    "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
 ]
 
 WGET_PROGRESS_RE = re.compile(
@@ -37,7 +39,7 @@ def build_banner(staged_models: set[str] | None = None) -> str:
     model_lines = []
     for name in REQUIRED_MODELS:
         if name in staged:
-            model_lines.append(f"  {GREEN}✔ {name} {DIM}(staged){RESET}")
+            model_lines.append(f"  {GREEN}✔ {name} {DIM}(verified){RESET}")
         else:
             model_lines.append(f"  {DIM}• {CYAN}{name}{RESET}")
     models_block = "\n".join(model_lines)
@@ -46,12 +48,12 @@ def build_banner(staged_models: set[str] | None = None) -> str:
  ██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ███████╗     ██████╗  █████╗ ████████╗███████╗
  ██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝    ██╔════╝ ██╔══██╗╚══██╔══╝██╔════╝
  ██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝███████╗    ██║  ███╗███████║   ██║   █████╗  
- ██║  ██║██║██╔══██╗██╔══╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  
+ ██║  ██║██║██╔══██╗██╔════╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  
  ██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║███████║    ╚██████╔╝██║  ██║   ██║   ███████╗
  ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝
 {RESET}{DIM}  APPZFACTORY • SHORTZFACTORY • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
 {MAGENTA}  ⚡ Powered by ComfyUI  {DIM}•  Director's Gate{RESET}
-{WHITE}  Required Models:{RESET}
+{WHITE}  Required Models (5):{RESET}
 {models_block}
 """
 
@@ -109,15 +111,16 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
         label = item["label"]
         url = item["url"]
         dest = Path(item["dest"])
+        min_bytes = item.get("min_bytes", 1024)
         filename = dest.name
         dest.parent.mkdir(parents=True, exist_ok=True)
 
-        if dest.exists() and dest.stat().st_size > 1024:
-            size_gb = dest.stat().st_size / (1024 ** 3)
+        if dest.exists() and dest.stat().st_size >= min_bytes:
+            size_mb = dest.stat().st_size / (1024 * 1024)
             staged_models.add(filename)
             milestones.append(
                 f"  {GREEN}✔ [{idx}/{total}] {label}{RESET} "
-                f"{DIM}— cached ({size_gb:.2f} GB){RESET}"
+                f"{DIM}— verified ({size_mb:,.0f} MB cached){RESET}"
             )
             render_hud(milestones, staged_models=staged_models)
             continue
@@ -160,27 +163,30 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
 
         rc = proc.wait()
         elapsed = time.time() - start_t
+        size = dest.stat().st_size if dest.exists() else 0
 
-        if rc == 0 and dest.exists():
-            size_gb = dest.stat().st_size / (1024 ** 3)
+        if rc == 0 and size >= min_bytes:
+            size_mb = size / (1024 * 1024)
             staged_models.add(filename)
             milestones.append(
                 f"  {GREEN}✔ [{idx}/{total}] {label}{RESET} "
-                f"{DIM}— locked ({size_gb:.2f} GB in {elapsed:.1f}s){RESET}"
+                f"{DIM}— verified ({size_mb:,.0f} MB in {elapsed:.1f}s){RESET}"
             )
             if not IN_JUPYTER:
                 sys.stdout.write(f"\r\033[2K{milestones[-1]}\n")
             render_hud(milestones, staged_models=staged_models)
         else:
-            milestones.append(
-                f"  \033[91m✖ [{idx}/{total}] {label} — failed (exit {rc}){RESET}"
+            msg = (
+                f"  \033[91m✖ [{idx}/{total}] {label} — only {size} bytes "
+                f"(check HF_TOKEN or Hugging Face license acceptance){RESET}"
             )
+            milestones.append(msg)
             render_hud(milestones, staged_models=staged_models)
-            raise RuntimeError(f"Download failed for {label}")
+            raise RuntimeError(f"Download verification failed for {filename}")
 
     footer = (
         f"\n{GREEN}{BOLD}  [ READY TO LAUNCH ]{RESET} "
-        f"{WHITE}All {total} modules staged for {MAGENTA}ComfyUI{WHITE}.{RESET}"
+        f"{WHITE}All {total} LTX-2.0 modules verified for {MAGENTA}ComfyUI{WHITE}.{RESET}"
     )
     if IN_JUPYTER:
         render_hud(milestones, footer, staged_models=staged_models)
@@ -188,22 +194,43 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
         print(footer)
 
 
-if __name__ == "__main__":
-    WEIGHTS = [
+def get_default_manifest(comfy_dir: str | Path = "/workspace/ComfyUI") -> list[dict]:
+    models_dir = Path(comfy_dir) / "models"
+    return [
         {
-            "label": "LTX-2.0 Transformer (bf16)",
-            "url": "https://example.com/ltx_transformer_only_bf16.safetensors",
-            "dest": "/workspace/ComfyUI/models/diffusion_models/ltx_transformer_only_bf16.safetensors",
+            "label": "LTX-2.0 19B Distilled Transformer",
+            "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+            "dest": models_dir / "diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+            "min_bytes": 30_000_000_000,
         },
         {
             "label": "LTX-2.0 Video VAE (bf16)",
-            "url": "https://example.com/ltx_video_vae_bf16.safetensors",
-            "dest": "/workspace/ComfyUI/models/vae/ltx_video_vae_bf16.safetensors",
+            "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_video_vae_bf16.safetensors",
+            "dest": models_dir / "vae/LTX2_video_vae_bf16.safetensors",
+            "min_bytes": 2_000_000_000,
         },
         {
             "label": "LTX-2.0 Audio VAE (bf16)",
-            "url": "https://example.com/ltx_audio_vae_bf16.safetensors",
-            "dest": "/workspace/ComfyUI/models/vae/ltx_audio_vae_bf16.safetensors",
+            "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_audio_vae_bf16.safetensors",
+            "dest": models_dir / "vae/LTX2_audio_vae_bf16.safetensors",
+            "min_bytes": 150_000_000,
+        },
+        {
+            "label": "Gemma 3 12B Text Encoder (fp8)",
+            "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors",
+            "dest": models_dir / "text_encoders/gemma_3_12B_it_fp8_scaled.safetensors",
+            "min_bytes": 10_000_000_000,
+        },
+        {
+            "label": "LTX-2.0 19B Embeddings Connector",
+            "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+            "dest": models_dir / "text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+            "min_bytes": 2_000_000_000,
         },
     ]
-    # download_manifest(WEIGHTS, hf_token=os.getenv("HF_TOKEN", ""))
+
+
+if __name__ == "__main__":
+    comfy = os.getenv("COMFY_DIR", "/workspace/ComfyUI")
+    token = os.getenv("HF_TOKEN", "")
+    download_manifest(get_default_manifest(comfy), hf_token=token)

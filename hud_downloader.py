@@ -11,12 +11,13 @@ try:
 except ImportError:
     IN_JUPYTER = False
 
-# ANSI Color Palette
-CYAN = "\033[96m"
-GREEN = "\033[92m"
-AMBER = "\033[93m"
-MAGENTA = "\033[95m"
-WHITE = "\033[97m"
+# Chromakey Green / Chrome Terminal Palette
+KEY_GREEN = "\033[38;2;46;255;78m"
+BRIGHT_LIME = "\033[38;2;120;255;140m"
+DARK_EMERALD = "\033[38;2;24;145;48m"
+CHROME_SILVER = "\033[38;2;215;224;232m"
+AMBER = "\033[38;2;255;204;51m"
+RED_ERR = "\033[38;2;255;72;72m"
 DIM = "\033[90m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
@@ -29,6 +30,19 @@ REQUIRED_MODELS = [
     "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
 ]
 
+PIPELINE_DIALOG_LINES = [
+    f"{KEY_GREEN}[1] STAGING PIPELINE:{RESET} {CHROME_SILVER}Initializing Director's Gate LTX-2.0 audio-to-video orchestrator{RESET}",
+    f"{KEY_GREEN}[2] HARDWARE CHECK:{RESET} {CHROME_SILVER}Targeting CUDA 12.8 / RTX 5090 high-throughput execution path{RESET}",
+    f"{KEY_GREEN}[3] AUDIO AUDIT:{RESET} {CHROME_SILVER}Measuring waveform RMS, dynamics, zero-crossing rate, and pacing cadence{RESET}",
+    f"{KEY_GREEN}[4] CHARACTER FORGE:{RESET} {CHROME_SILVER}Consolidating up to 7 multi-angle face & jaw reference images{RESET}",
+    f"{KEY_GREEN}[5] LIP & JAW RULE:{RESET} {CHROME_SILVER}Checking upper-lip clearance (including mustache/shadow) & jaw visibility{RESET}",
+    f"{KEY_GREEN}[6] TALKER LOCK:{RESET} {CHROME_SILVER}Anchoring active speaker on multi-face shots; keeping others passive/normal{RESET}",
+    f"{KEY_GREEN}[7] VIDEO MODEL:{RESET} {CHROME_SILVER}Staging LTX-2.0 19B Distilled Transformer (bf16) weights{RESET}",
+    f"{KEY_GREEN}[8] VAE & ENCODERS:{RESET} {CHROME_SILVER}Staging LTX-2.0 Video VAE, Audio VAE, Gemma 3 12B fp8 & connector{RESET}",
+    f"{KEY_GREEN}[9] ROUTER PAYLOAD:{RESET} {CHROME_SILVER}Writing deterministic JSON handoff for browser UI & ComfyUI inputs{RESET}",
+    f"{KEY_GREEN}[10] PREFLIGHT READY:{RESET} {CHROME_SILVER}Verifying file sizes before restarting ComfyUI and loading workflow{RESET}",
+]
+
 WGET_PROGRESS_RE = re.compile(
     r"(?P<kb>\d+)K\s+[.\s]+\s+(?P<pct>\d+)%\s+(?P<speed>[0-9.]+[KMG]?)\s+(?P<eta>[0-9hms]+)"
 )
@@ -39,21 +53,25 @@ def build_banner(staged_models: set[str] | None = None) -> str:
     model_lines = []
     for name in REQUIRED_MODELS:
         if name in staged:
-            model_lines.append(f"  {GREEN}✔ {name} {DIM}(verified){RESET}")
+            model_lines.append(f"  {BRIGHT_LIME}✔ {name} {DARK_EMERALD}(verified){RESET}")
         else:
-            model_lines.append(f"  {DIM}• {CYAN}{name}{RESET}")
+            model_lines.append(f"  {KEY_GREEN}• {CHROME_SILVER}{name}{RESET}")
     models_block = "\n".join(model_lines)
+    dialog_block = "\n".join(PIPELINE_DIALOG_LINES)
 
-    return f"""{CYAN}{BOLD}
+    return f"""{KEY_GREEN}{BOLD}
  ██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ███████╗     ██████╗  █████╗ ████████╗███████╗
  ██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝    ██╔════╝ ██╔══██╗╚══██╔══╝██╔════╝
  ██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝███████╗    ██║  ███╗███████║   ██║   █████╗  
  ██║  ██║██║██╔══██╗██╔════╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  
  ██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║███████║    ╚██████╔╝██║  ██║   ██║   ███████╗
  ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝
-{RESET}{DIM}  APPZFACTORY • SHORTZFACTORY • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
-{MAGENTA}  ⚡ Powered by ComfyUI  {DIM}•  Director's Gate{RESET}
-{WHITE}  Required Models (5):{RESET}
+{RESET}
+{dialog_block}
+
+{DARK_EMERALD}  APPZFACTORY • SHORTZFACTORY • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
+{BRIGHT_LIME}  ⚡ Powered by ComfyUI  {KEY_GREEN}•  Director's Gate{RESET}
+{CHROME_SILVER}{BOLD}  Required Models (5):{RESET}
 {models_block}
 """
 
@@ -85,17 +103,17 @@ def format_bar(pct: int, speed: str, eta: str, label: str, idx: int, total: int)
         speed.endswith("M") and float(speed[:-1]) < 15.0
     )
     if pct >= 100:
-        color = GREEN
+        color = BRIGHT_LIME
     elif is_slow:
         color = AMBER
     else:
-        color = CYAN
+        color = KEY_GREEN
 
     return (
-        f"{MAGENTA}[{idx}/{total}]{RESET} {BOLD}{WHITE}{label}{RESET}  "
-        f"{color}{bar}{RESET} {BOLD}{pct:3d}%{RESET}  "
-        f"{DIM}•{RESET} {color}{speed}/s{RESET}  "
-        f"{DIM}• ETA {eta}{RESET}"
+        f"{KEY_GREEN}[{idx}/{total}]{RESET} {BOLD}{CHROME_SILVER}{label}{RESET}  "
+        f"{color}{bar}{RESET} {BOLD}{color}{pct:3d}%{RESET}  "
+        f"{DARK_EMERALD}•{RESET} {color}{speed}/s{RESET}  "
+        f"{DARK_EMERALD}• ETA {eta}{RESET}"
     )
 
 
@@ -119,8 +137,8 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
             size_mb = dest.stat().st_size / (1024 * 1024)
             staged_models.add(filename)
             milestones.append(
-                f"  {GREEN}✔ [{idx}/{total}] {label}{RESET} "
-                f"{DIM}— verified ({size_mb:,.0f} MB cached){RESET}"
+                f"  {BRIGHT_LIME}✔ [{idx}/{total}] {label}{RESET} "
+                f"{DARK_EMERALD}— verified ({size_mb:,.0f} MB cached){RESET}"
             )
             render_hud(milestones, staged_models=staged_models)
             continue
@@ -169,15 +187,15 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
             size_mb = size / (1024 * 1024)
             staged_models.add(filename)
             milestones.append(
-                f"  {GREEN}✔ [{idx}/{total}] {label}{RESET} "
-                f"{DIM}— verified ({size_mb:,.0f} MB in {elapsed:.1f}s){RESET}"
+                f"  {BRIGHT_LIME}✔ [{idx}/{total}] {label}{RESET} "
+                f"{DARK_EMERALD}— verified ({size_mb:,.0f} MB in {elapsed:.1f}s){RESET}"
             )
             if not IN_JUPYTER:
                 sys.stdout.write(f"\r\033[2K{milestones[-1]}\n")
             render_hud(milestones, staged_models=staged_models)
         else:
             msg = (
-                f"  \033[91m✖ [{idx}/{total}] {label} — only {size} bytes "
+                f"  {RED_ERR}✖ [{idx}/{total}] {label} — only {size} bytes "
                 f"(check HF_TOKEN or Hugging Face license acceptance){RESET}"
             )
             milestones.append(msg)
@@ -185,8 +203,8 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
             raise RuntimeError(f"Download verification failed for {filename}")
 
     footer = (
-        f"\n{GREEN}{BOLD}  [ READY TO LAUNCH ]{RESET} "
-        f"{WHITE}All {total} LTX-2.0 modules verified for {MAGENTA}ComfyUI{WHITE}.{RESET}"
+        f"\n{BRIGHT_LIME}{BOLD}  [ READY TO LAUNCH ]{RESET} "
+        f"{CHROME_SILVER}All {total} LTX-2.0 modules verified for {KEY_GREEN}ComfyUI{CHROME_SILVER}.{RESET}"
     )
     if IN_JUPYTER:
         render_hud(milestones, footer, staged_models=staged_models)

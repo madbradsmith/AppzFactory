@@ -337,44 +337,50 @@ def _analyze_audio(audio_path: Path | None) -> dict:
     return info
 
 
-def _try_gemini_multimodal_prompt(image_path: Path | None, audio_path: Path | None) -> str | None:
+def _try_gemini_multimodal_prompt(
+    image_paths: list[Path], audio_path: Path | None
+) -> str | None:
     """Optional fast multimodal upgrade when GEMINI_API_KEY is present in the pod environment."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not image_path or not audio_path:
+    valid_imgs = [p for p in image_paths if p and p.is_file()][:6]
+    if not api_key or not valid_imgs or not audio_path or not audio_path.is_file():
         return None
-    if not image_path.is_file() or not audio_path.is_file():
-        return None
-    # Keep payload lightweight (<15 MB)
-    if (image_path.stat().st_size + audio_path.stat().st_size) > 15 * 1024 * 1024:
+    total_bytes = sum(p.stat().st_size for p in valid_imgs) + audio_path.stat().st_size
+    if total_bytes > 18 * 1024 * 1024:
         return None
 
-    img_mime = mimetypes.guess_type(str(image_path))[0] or "image/png"
     aud_mime = mimetypes.guess_type(str(audio_path))[0] or "audio/mpeg"
-    img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
     aud_b64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
 
-    instruction = (
-        "You are Director's Gate for LTX-2.0 audio-to-video generation. "
-        "Look at the attached still image and listen to the attached audio clip. "
-        "Write ONE concise, editable, action-first cinematic prompt (3-5 sentences, plain prose, no bullets, no markdown) "
-        "describing: (1) the exact setting and subjects visible in the image (left vs right if 2+ people); "
-        "(2) who is speaking each line in chronological order based on the audio, including exact spoken emotions/pauses/laughs; "
-        "(3) STRICT non-speaker discipline: explicitly lock the listening person's facial expression during every beat so the listener "
-        "keeps their mouth closed and NEVER mimics the speaker's laugh or expression unless they actually speak. "
-        "Do not invent camera cuts or scene changes."
-    )
+    if len(valid_imgs) >= 2:
+        instruction = (
+            f"You are Director's Gate for LTX-2.0 multi-angle scene coverage. "
+            f"You are given {len(valid_imgs)} storyboard frames in order (Shot 1 through Shot {len(valid_imgs)}) plus the scene audio. "
+            "Write ONE concise, editable, action-first cinematic prompt (4-6 sentences, plain prose, no bullets, no markdown) "
+            "that opens on Shot 1 and directs clean hard cuts across the provided storyboard angles timed to the spoken dialogue beats "
+            "(preserving exact character faces, wardrobe, and lighting from the frames, with strict non-speaker discipline so listeners "
+            "keep their mouths closed and never mimic the speaker's laugh unless speaking). Never use cross-dissolves."
+        )
+    else:
+        instruction = (
+            "You are Director's Gate for LTX-2.0 audio-to-video generation. "
+            "Look at the attached still image and listen to the attached audio clip. "
+            "Write ONE concise, editable, action-first cinematic prompt (3-5 sentences, plain prose, no bullets, no markdown) "
+            "describing: (1) locked static camera matching the exact framing of the image with zero cuts or dissolves; "
+            "(2) who is speaking each line in chronological order based on the audio, including exact spoken emotions/pauses/laughs; "
+            "(3) STRICT non-speaker discipline: explicitly lock the listening person's facial expression during every beat so the listener "
+            "keeps their mouth closed and NEVER mimics the speaker's laugh or expression unless they actually speak."
+        )
+
+    parts = [{"text": instruction}]
+    for p in valid_imgs:
+        img_mime = mimetypes.guess_type(str(p))[0] or "image/png"
+        parts.append({"inline_data": {"mime_type": img_mime, "data": base64.b64encode(p.read_bytes()).decode("ascii")}})
+    parts.append({"inline_data": {"mime_type": aud_mime, "data": aud_b64}})
 
     body = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": instruction},
-                    {"inline_data": {"mime_type": img_mime, "data": img_b64}},
-                    {"inline_data": {"mime_type": aud_mime, "data": aud_b64}},
-                ]
-            }
-        ],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 320},
+        "contents": [{"parts": parts}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 380},
     }
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
@@ -385,7 +391,7 @@ def _try_gemini_multimodal_prompt(image_path: Path | None, audio_path: Path | No
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=25) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
         return text if text else None
@@ -393,18 +399,37 @@ def _try_gemini_multimodal_prompt(image_path: Path | None, audio_path: Path | No
         return None
 
 
-def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> dict:
-    img_info = _analyze_image(image_path)
+def build_suggested_prompt(
+    image_path: Path | None,
+    audio_path: Path | None,
+    storyboard_paths: list[Path] | None = None,
+) -> dict:
+    all_imgs = [p for p in (storyboard_paths or []) if p and p.is_file()]
+    if not all_imgs and image_path and image_path.is_file():
+        all_imgs = [image_path]
+
+    shot_infos = [_analyze_image(p) for p in all_imgs] if all_imgs else [_analyze_image(None)]
+    img_info = shot_infos[0]
     aud_info = _analyze_audio(audio_path)
     warnings = list(img_info["warnings"]) + list(aud_info["warnings"])
 
+    shot_count = max(1, len(all_imgs))
+    max_faces = max((s["face_count"] for s in shot_infos), default=1)
     face_count = img_info["face_count"]
-    base_negative = (
-        "still image with no motion, cross-dissolve, camera cut, scene change, sudden zoom, "
-        "framing change, subtitles, text, watermark, exaggerated jaw movement, shouting, "
-        "distorted mouth, blurry, morphing"
-    )
-    if face_count >= 2:
+
+    if shot_count >= 2:
+        base_negative = (
+            "still image with no motion, cross-dissolve, sloppy morph transition, subtitles, text, "
+            "watermark, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+        )
+    else:
+        base_negative = (
+            "still image with no motion, cross-dissolve, camera cut, scene change, sudden zoom, "
+            "framing change, subtitles, text, watermark, exaggerated jaw movement, shouting, "
+            "distorted mouth, blurry, morphing"
+        )
+
+    if max_faces >= 2:
         suggested_negative = (
             base_negative
             + ", secondary person speaking out of turn, listener laughing along, expression bleed across faces"
@@ -413,7 +438,7 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
         suggested_negative = base_negative
 
     # Optional Gemini multimodal path if user explicitly configured GEMINI_API_KEY
-    gemini_prompt = _try_gemini_multimodal_prompt(image_path, audio_path)
+    gemini_prompt = _try_gemini_multimodal_prompt(all_imgs, audio_path)
     if gemini_prompt:
         return {
             "ok": True,
@@ -421,60 +446,88 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
             "suggested_prompt": gemini_prompt,
             "suggested_negative_prompt": suggested_negative,
             "face_count": face_count,
+            "shot_count": shot_count,
             "duration_sec": aud_info["duration_sec"],
             "delivery_mode": aud_info["delivery_mode"],
             "transcript": aud_info["full_transcript"],
             "warnings": warnings,
         }
 
-    # 100% Local Zero-API-Key Prompt Synthesis (Faster-Whisper + OpenCV + Acoustic Analysis)
-    # CRITICAL: Never inject "close-up" or new framing — always lock to the exact reference still framing
-    # so LTX-2.0 never cross-dissolves or zooms away from the source shot.
     lighting = img_info["lighting"]
     delivery = aud_info["delivery_mode"]
     segments = aud_info["segments"]
 
-    if face_count >= 2:
-        subject_line = (
-            f"Locked static camera matching the exact framing of the reference image in {lighting}, "
-            f"with zero cuts, zero zoom, and zero dissolves. All {face_count} people remain in their exact "
-            "positions from the reference image (left to right)."
-        )
-    else:
-        subject_line = (
-            f"Locked static camera matching the exact framing of the reference image in {lighting}, "
-            "with zero cuts, zero zoom, and zero dissolves. The subject remains in their exact position "
-            "and delivers their lines with grounded presence."
-        )
+    if shot_count >= 2:
+        # Multi-angle storyboard coverage prompt!
+        shot_descs = []
+        for idx, si in enumerate(shot_infos, start=1):
+            fc = si["face_count"]
+            scale = si["shot_scale"]
+            subj = f"{fc} subjects in frame" if fc >= 2 else "single subject"
+            shot_descs.append(f"Shot {idx} ({scale}, {subj})")
 
-    if segments:
-        beat_phrases = []
-        for seg in segments[:6]:
-            spk = seg.get("speaker", "Speaker")
-            line = seg["text"].replace('"', "'")
-            if face_count >= 2:
-                beat_phrases.append(f'{spk} says "{line}"')
-            else:
-                beat_phrases.append(f'"{line}"')
-        if face_count >= 2:
-            dialogue_line = (
-                f"With {delivery} delivery, the dialogue unfolds in order: "
-                + "; then ".join(beat_phrases)
-                + "."
-            )
+        subject_line = (
+            f"Multi-angle cinematic coverage in {lighting} across {shot_count} storyboard frames "
+            f"({', '.join(shot_descs)}), using clean editorial hard cuts with zero cross-dissolves "
+            "while preserving exact character faces, wardrobe, and environment continuity."
+        )
+        if segments:
+            beats = []
+            for i, seg in enumerate(segments[:8]):
+                shot_idx = (i % shot_count) + 1
+                spk = seg.get("speaker", "Speaker")
+                line = seg["text"].replace('"', "'")
+                prefix = f"Opens on Shot 1" if i == 0 else f"clean hard cut to Shot {shot_idx}"
+                beats.append(f'{prefix} as {spk} says "{line}"')
+            dialogue_line = f"With {delivery} delivery: " + "; then ".join(beats) + "."
         else:
             dialogue_line = (
-                f"Speaking with {delivery} delivery, the subject says: "
-                + " ".join(beat_phrases)
-                + "."
+                f"Opens on Shot 1 matching the reference framing, then executes clean hard cuts "
+                f"across Shots 2–{shot_count} on the {delivery} dialogue beats."
             )
     else:
-        dialogue_line = (
-            f"The active speaker delivers the dialogue with {delivery} pacing, "
-            "clear natural lip and jaw articulation, and subtle breathing."
-        )
+        # Single-shot locked camera prompt (zero accidental dissolves)
+        if face_count >= 2:
+            subject_line = (
+                f"Locked static camera matching the exact framing of the reference image in {lighting}, "
+                f"with zero cuts, zero zoom, and zero dissolves. All {face_count} people remain in their exact "
+                "positions from the reference image (left to right)."
+            )
+        else:
+            subject_line = (
+                f"Locked static camera matching the exact framing of the reference image in {lighting}, "
+                "with zero cuts, zero zoom, and zero dissolves. The subject remains in their exact position "
+                "and delivers their lines with grounded presence."
+            )
 
-    if face_count >= 2:
+        if segments:
+            beat_phrases = []
+            for seg in segments[:6]:
+                spk = seg.get("speaker", "Speaker")
+                line = seg["text"].replace('"', "'")
+                if face_count >= 2:
+                    beat_phrases.append(f'{spk} says "{line}"')
+                else:
+                    beat_phrases.append(f'"{line}"')
+            if face_count >= 2:
+                dialogue_line = (
+                    f"With {delivery} delivery, the dialogue unfolds in order: "
+                    + "; then ".join(beat_phrases)
+                    + "."
+                )
+            else:
+                dialogue_line = (
+                    f"Speaking with {delivery} delivery, the subject says: "
+                    + " ".join(beat_phrases)
+                    + "."
+                )
+        else:
+            dialogue_line = (
+                f"The active speaker delivers the dialogue with {delivery} pacing, "
+                "clear natural lip and jaw articulation, and subtle breathing."
+            )
+
+    if max_faces >= 2:
         isolation_line = (
             "Only the active speaker's mouth moves for each spoken line; the listening subject "
             "remains completely composed and serious with a closed mouth, never mimicking the speaker's "
@@ -492,6 +545,7 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
         "suggested_prompt": suggested,
         "suggested_negative_prompt": suggested_negative,
         "face_count": face_count,
+        "shot_count": shot_count,
         "duration_sec": aud_info["duration_sec"],
         "delivery_mode": delivery,
         "transcript": aud_info["full_transcript"],
@@ -592,20 +646,24 @@ try:
             body = {}
         image_name = str(body.get("image_name") or "").strip()
         audio_name = str(body.get("audio_name") or "").strip()
+        raw_sb = body.get("storyboard_images") or []
+        if not isinstance(raw_sb, list):
+            raw_sb = []
 
-        image_path = _resolve_input_file(image_name)
+        sb_paths = [p for p in (_resolve_input_file(str(fn)) for fn in raw_sb if fn) if p is not None]
+        image_path = sb_paths[0] if sb_paths else _resolve_input_file(image_name)
         audio_path = _resolve_input_file(audio_name)
 
         if not image_path and not audio_path:
             return web.json_response(
                 {
                     "ok": False,
-                    "error": "Drop a Reference Image (1A) and/or Voice Audio (1B) first, then click Suggest Prompt.",
+                    "error": "Upload at least 1 Storyboard shot (1A) and Voice Audio (1B) first.",
                 },
                 status=400,
             )
 
-        result = build_suggested_prompt(image_path, audio_path)
+        result = build_suggested_prompt(image_path, audio_path, storyboard_paths=sb_paths)
         return web.json_response(result)
 except Exception:
     pass

@@ -26,9 +26,12 @@ function getWidgetValue(node, names) {
 
 function findInputNodes(graph) {
   const nodes = graph?._nodes || [];
+  const storyboardNode = nodes.find(
+    (n) => n.comfyClass === "DirectorGateStoryboard" || n.type === "DirectorGateStoryboard"
+  );
   const imageNode = nodes.find((n) => n.comfyClass === "LoadImage" || n.type === "LoadImage");
   const audioNode = nodes.find((n) => n.comfyClass === "LoadAudio" || n.type === "LoadAudio");
-  return { imageNode, audioNode };
+  return { storyboardNode, imageNode, audioNode };
 }
 
 function setWidgetTextForce(widget, node, text) {
@@ -53,12 +56,30 @@ function setWidgetTextForce(widget, node, text) {
 }
 
 function hasValidInputs(graph) {
-  const { imageNode, audioNode } = findInputNodes(graph);
-  const image_name = getWidgetValue(imageNode, ["image"]);
+  const { storyboardNode, imageNode, audioNode } = findInputNodes(graph);
   const audio_name = getWidgetValue(audioNode, ["audio"]);
-  const imageReady = Boolean(image_name && image_name.toLowerCase() !== "example.png");
+  let storyboard_images = [];
+  let image_name = "";
+
+  if (storyboardNode) {
+    const rawSlots = getWidgetValue(storyboardNode, ["slots_json"]);
+    try {
+      const parsed = JSON.parse(rawSlots || "[]");
+      if (Array.isArray(parsed)) {
+        storyboard_images = parsed.map((s) => String(s || "").trim()).filter(Boolean);
+      }
+    } catch {}
+    image_name = storyboard_images[0] || "";
+  } else {
+    image_name = getWidgetValue(imageNode, ["image"]);
+    if (image_name && image_name.toLowerCase() !== "example.png") {
+      storyboard_images = [image_name];
+    }
+  }
+
+  const imageReady = storyboard_images.length > 0;
   const audioReady = Boolean(audio_name);
-  return { ready: imageReady && audioReady, image_name, audio_name };
+  return { ready: imageReady && audioReady, image_name, storyboard_images, audio_name };
 }
 
 app.registerExtension({
@@ -81,26 +102,26 @@ app.registerExtension({
 
     async function runSuggestPrompt(isManual = false) {
       if (inFlight) return;
-      const { ready, image_name, audio_name } = hasValidInputs(app.graph);
+      const { ready, image_name, storyboard_images, audio_name } = hasValidInputs(app.graph);
       if (!ready) {
         if (isManual) {
-          alert("Director's Gate: Load BOTH a Reference Image (1A) and Voice Audio (1B) first.");
+          alert("Director's Gate: Load at least 1 Storyboard Shot (1A) and Voice Audio (1B) first.");
         }
         return;
       }
 
-      const pairKey = `${image_name}|${audio_name}`;
+      const pairKey = `${storyboard_images.join(",")}|${audio_name}`;
       if (!isManual && pairKey === lastAnalyzedKey) return;
 
       inFlight = true;
-      suggestBtn.name = "⏳ Analyzing Image & Audio...";
+      suggestBtn.name = "⏳ Analyzing Storyboard & Audio...";
       app.graph.setDirtyCanvas(true, true);
 
       try {
         const resp = await fetch("/director_gate/suggest_prompt", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ image_name, audio_name }),
+          body: JSON.stringify({ image_name, storyboard_images, audio_name }),
         });
         const data = await resp.json();
 
@@ -108,7 +129,7 @@ app.registerExtension({
           if (isManual) {
             alert(`Director's Gate: ${data.error || "Could not analyze inputs."}`);
           }
-          suggestBtn.name = "🔍 Re-Analyze Image + Audio";
+          suggestBtn.name = "🔍 Re-Analyze Storyboard + Audio";
           app.graph.setDirtyCanvas(true, true);
           return;
         }
@@ -125,16 +146,16 @@ app.registerExtension({
         }
 
         lastAnalyzedKey = pairKey;
-        const faces = data.face_count || 1;
+        const shots = data.shot_count || 1;
         const dur = data.duration_sec ? `${data.duration_sec}s` : "";
-        suggestBtn.name = `✅ Auto-Filled (${faces} face${faces > 1 ? "s" : ""}${dur ? ", " + dur : ""}) — Re-Run`;
+        suggestBtn.name = `✅ Auto-Filled (${shots} shot${shots > 1 ? "s" : ""}${dur ? ", " + dur : ""}) — Re-Run`;
         app.graph.setDirtyCanvas(true, true);
       } catch (err) {
         console.error("[DirectorGate] Suggest Prompt error:", err);
         if (isManual) {
           alert(`Director's Gate error: ${err?.message || err}`);
         }
-        suggestBtn.name = "🔍 Re-Analyze Image + Audio";
+        suggestBtn.name = "🔍 Re-Analyze Storyboard + Audio";
         app.graph.setDirtyCanvas(true, true);
       } finally {
         inFlight = false;
@@ -143,21 +164,21 @@ app.registerExtension({
 
     const suggestBtn = node.addWidget(
       "button",
-      "🔍 Waiting for Image + Audio (Auto-Fills)",
+      "🔍 Waiting for Storyboard + Audio (Auto-Fills)",
       null,
       () => runSuggestPrompt(true)
     );
     suggestBtn.serialize = false;
 
-    // Auto-trigger whenever BOTH image & audio are present and change
+    // Auto-trigger whenever Storyboard shots + audio are both present and change
     const pollTimer = setInterval(() => {
       if (!app.graph?._nodes?.includes(node)) {
         clearInterval(pollTimer);
         return;
       }
-      const { ready, image_name, audio_name } = hasValidInputs(app.graph);
+      const { ready, storyboard_images, audio_name } = hasValidInputs(app.graph);
       if (ready) {
-        const pairKey = `${image_name}|${audio_name}`;
+        const pairKey = `${storyboard_images.join(",")}|${audio_name}`;
         if (pairKey !== lastAnalyzedKey && !inFlight) {
           runSuggestPrompt(false);
         }

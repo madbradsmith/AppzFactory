@@ -6,60 +6,68 @@
   "nodes": [
     {
       "id": 444,
-      "type": "LoadImage",
+      "type": "DirectorGateStoryboard",
       "pos": [
-        45,
-        610
+        25,
+        595
       ],
       "size": [
-        380,
+        560,
         440
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
       "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.8.2",
-        "Node name for S&R": "LoadImage",
-        "image": "clipspace/clipspace-painted-masked-1768664294622.png [input]"
+        "aux_id": "madbradsmith/AppzFactory",
+        "Node name for S&R": "DirectorGateStoryboard"
       },
       "inputs": [],
       "outputs": [
         {
-          "name": "IMAGE",
+          "name": "image",
           "type": "IMAGE",
           "links": [
             2589
           ]
         },
         {
-          "name": "MASK",
-          "type": "MASK",
-          "links": []
+          "name": "storyboard_sheet",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "shot_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "shot_manifest",
+          "type": "STRING",
+          "links": null
         }
       ],
       "widgets_values": [
-        "example.png",
-        "image"
+        "4x3 (12-Frame Storyboard)",
+        "[]"
       ],
       "widgets_values_named": {
-        "image": "example.png",
-        "upload": "image"
+        "grid_layout": "4x3 (12-Frame Storyboard)",
+        "slots_json": "[]"
       },
-      "title": "1A. Reference Image (Drop Still)",
-      "color": "#7a4420",
-      "bgcolor": "#3d2210"
+      "title": "1A. Storyboard Grid (Upload 1–12 Shots)",
+      "color": "#1f5c3e",
+      "bgcolor": "#0d1713"
     },
     {
       "id": 565,
       "type": "LoadAudio",
       "pos": [
-        45,
-        1140
+        25,
+        1080
       ],
       "size": [
-        380,
+        560,
         220
       ],
       "flags": {},
@@ -612,11 +620,11 @@
     },
     {
       "id": 1,
-      "title": "1. INTAKE — DROP IMAGE & AUDIO",
+      "title": "1. INTAKE — STORYBOARD GRID & VOICE AUDIO",
       "bounding": [
         0,
         520,
-        470,
+        620,
         930
       ],
       "color": "#b06634",

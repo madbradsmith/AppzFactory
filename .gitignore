@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+character_forge/avatar_crops/
+character_forge/character_profile.json
+directors_gate/status.json
+directors_gate/preflight_payload.json

@@ -324,7 +324,6 @@
         }
       ],
       "widgets_values": [
-        9.0,
         "0:00",
         "0:09",
         "As they sit in the car, the driver is revealing to the passenger. She doesn’t really know her. It seems normal at first everything is fine but then the passenger asks what do you mean and this makes the driver reactive with a laugh and ask what do I mean and then she gets completely serious and leans in real close to the passenger and the passenger just looks at her mouth closed and she says her last line he never even knew me.",
@@ -686,7 +685,9 @@
             "name": "audio",
             "type": "AUDIO",
             "linkIds": [
-              2262
+              2178,
+              2601,
+              2578
             ],
             "localized_name": "audio",
             "pos": [
@@ -711,9 +712,7 @@
             "id": "adcb0d2c-579a-4334-8916-521829c2c3df",
             "name": "start_time",
             "type": "STRING",
-            "linkIds": [
-              2597
-            ],
+            "linkIds": [],
             "pos": [
               140,
               1546
@@ -723,9 +722,7 @@
             "id": "c3a81b33-9271-48c8-8d74-f982de1040dd",
             "name": "end_time",
             "type": "STRING",
-            "linkIds": [
-              2598
-            ],
+            "linkIds": [],
             "pos": [
               140,
               1568
@@ -2172,74 +2169,6 @@
             "bgcolor": "#0f3333"
           },
           {
-            "id": 892,
-            "type": "AudioCrop",
-            "pos": [
-              700,
-              2240
-            ],
-            "size": [
-              490,
-              160
-            ],
-            "flags": {},
-            "order": 7,
-            "mode": 0,
-            "properties": {
-              "cnr_id": "audio-separation-nodes-comfyui",
-              "ver": "ac339561973f0c1e56db2f9d40f11b0fddda6763",
-              "Node name for S&R": "AudioCrop"
-            },
-            "inputs": [
-              {
-                "localized_name": "audio",
-                "name": "audio",
-                "type": "AUDIO",
-                "link": 2262
-              },
-              {
-                "localized_name": "start_time",
-                "name": "start_time",
-                "type": "STRING",
-                "widget": {
-                  "name": "start_time"
-                },
-                "link": 2597
-              },
-              {
-                "localized_name": "end_time",
-                "name": "end_time",
-                "type": "STRING",
-                "widget": {
-                  "name": "end_time"
-                },
-                "link": 2598
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "AUDIO",
-                "name": "AUDIO",
-                "type": "AUDIO",
-                "links": [
-                  2178,
-                  2578,
-                  2601
-                ]
-              }
-            ],
-            "widgets_values": [
-              "0:00",
-              "0:09"
-            ],
-            "widgets_values_named": {
-              "start_time": "0:00",
-              "end_time": "0:09"
-            },
-            "color": "#7a4420",
-            "bgcolor": "#3d2210"
-          },
-          {
             "id": 890,
             "type": "AudioSeparation",
             "pos": [
@@ -3664,8 +3593,8 @@
           },
           {
             "id": 2178,
-            "origin_id": 892,
-            "origin_slot": 0,
+            "origin_id": -10,
+            "origin_slot": 1,
             "target_id": 890,
             "target_slot": 0,
             "type": "AUDIO"
@@ -4264,8 +4193,8 @@
           },
           {
             "id": 2601,
-            "origin_id": 892,
-            "origin_slot": 0,
+            "origin_id": -10,
+            "origin_slot": 1,
             "target_id": 995,
             "target_slot": 2,
             "type": "AUDIO"
@@ -4288,8 +4217,8 @@
           },
           {
             "id": 2578,
-            "origin_id": 892,
-            "origin_slot": 0,
+            "origin_id": -10,
+            "origin_slot": 1,
             "target_id": 983,
             "target_slot": 2,
             "type": "AUDIO"
@@ -4407,36 +4336,12 @@
             "type": "IMAGE"
           },
           {
-            "id": 2262,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 892,
-            "target_slot": 0,
-            "type": "AUDIO"
-          },
-          {
             "id": 2900,
             "origin_id": -10,
             "origin_slot": 2,
             "target_id": 965,
             "target_slot": 0,
             "type": "FLOAT"
-          },
-          {
-            "id": 2597,
-            "origin_id": -10,
-            "origin_slot": 3,
-            "target_id": 892,
-            "target_slot": 1,
-            "type": "STRING"
-          },
-          {
-            "id": 2598,
-            "origin_id": -10,
-            "origin_slot": 4,
-            "target_id": 892,
-            "target_slot": 2,
-            "type": "STRING"
           },
           {
             "id": 2594,

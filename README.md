@@ -58,9 +58,9 @@ do
   [ -f "$dir/requirements.txt" ] && "$PY_BIN" -m pip install -q --root-user-action=ignore --upgrade-strategy only-if-needed -r "$dir/requirements.txt"
 done
 
-# Pull latest workflow JSON into ComfyUI's default workflows folder
+# Copy latest workflow JSON directly from cloned AppzFactory repo (avoids GitHub raw CDN cache lag)
 echo "[*] Installing LTX-V2A-Whisper-GitHub.json into ComfyUI workflows..."
-wget -q -O "$COMFY_DIR/user/default/workflows/LTX-V2A-Whisper-GitHub.json" "$WORKFLOW_URL"
+cp -f "$COMFY_DIR/custom_nodes/AppzFactory/LTX-V2A-Whisper-GitHub.json" "$COMFY_DIR/user/default/workflows/LTX-V2A-Whisper-GitHub.json"
 echo "[+] Installed LTX-V2A-Whisper-GitHub.json into ComfyUI workflows."
 
 # 4. Verify AudioSeparation & AudioCrop imports before downloading weights

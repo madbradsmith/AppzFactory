@@ -85,7 +85,7 @@
         null
       ],
       "widgets_values_named": {
-        "audio": "GitHub-Fear-Test.mp3",
+        "audio": "",
         "upload": null
       },
       "title": "1B. Voice Audio (Drop MP3 / WAV)",
@@ -341,7 +341,7 @@
       "widgets_values_named": {
         "start_time": "0:00",
         "end_time": "0:09",
-        "text": "As they sit in the car, the driver is revealing to the passenger. She doesn’t really know her. It seems normal at first everything is fine but then the passenger asks what do you mean and this makes the driver reactive with a laugh and ask what do I mean and then she gets completely serious and leans in real close to the passenger and the passenger just looks at her mouth closed and she says her last line he never even knew me.",
+        "text": "",
         "width": 832,
         "height": 480,
         "value": 24,
@@ -1902,7 +1902,7 @@
               ""
             ],
             "widgets_values_named": {
-              "text": "the man is singing passionately"
+              "text": ""
             },
             "color": "#234a2e",
             "bgcolor": "#132919"

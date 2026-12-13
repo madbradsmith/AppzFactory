@@ -156,24 +156,54 @@ def _analyze_image(image_path: Path | None) -> dict:
                     f"Reference image sharpness is low ({sharpness}/100) — sharper stills yield cleaner lip-sync."
                 )
 
-    # Detect faces + positions via OpenCV Haar cascade (zero extra downloads)
+    # Detect frontal + profile faces via OpenCV Haar cascades (zero extra downloads)
     if cv2 is not None:
         try:
             img_bgr = cv2.imread(str(image_path))
             if img_bgr is not None:
                 img_gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
-                cascade_path = str(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml")
-                cascade = cv2.CascadeClassifier(cascade_path)
-                min_dim = max(36, int(min(img_gray.shape[:2]) * 0.08))
-                detected = cascade.detectMultiScale(
-                    img_gray, scaleFactor=1.1, minNeighbors=5, minSize=(min_dim, min_dim)
-                )
-                faces = []
                 ih, iw = img_gray.shape[:2]
-                for x, y, fw, fh in detected:
-                    cx = (x + fw / 2.0) / max(iw, 1)
-                    rel_h = fh / max(ih, 1)
-                    faces.append({"cx": round(cx, 3), "rel_h": round(rel_h, 3)})
+                min_dim = max(36, int(min(ih, iw) * 0.08))
+                raw_boxes = []
+
+                frontal_path = str(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml")
+                frontal = cv2.CascadeClassifier(frontal_path)
+                for x, y, fw, fh in frontal.detectMultiScale(
+                    img_gray, scaleFactor=1.1, minNeighbors=5, minSize=(min_dim, min_dim)
+                ):
+                    raw_boxes.append((int(x), int(y), int(fw), int(fh)))
+
+                profile_path = str(Path(cv2.data.haarcascades) / "haarcascade_profileface.xml")
+                if Path(profile_path).is_file():
+                    profile = cv2.CascadeClassifier(profile_path)
+                    for x, y, fw, fh in profile.detectMultiScale(
+                        img_gray, scaleFactor=1.1, minNeighbors=5, minSize=(min_dim, min_dim)
+                    ):
+                        raw_boxes.append((int(x), int(y), int(fw), int(fh)))
+                    flipped = cv2.flip(img_gray, 1)
+                    for x, y, fw, fh in profile.detectMultiScale(
+                        flipped, scaleFactor=1.1, minNeighbors=5, minSize=(min_dim, min_dim)
+                    ):
+                        raw_boxes.append((int(iw - x - fw), int(y), int(fw), int(fh)))
+
+                # Dedupe overlapping face detections by center proximity
+                deduped = []
+                for box in raw_boxes:
+                    bx, by, bw, bh = box
+                    bcx, bcy = bx + bw / 2.0, by + bh / 2.0
+                    is_dup = False
+                    for dx, dy, dw, dh in deduped:
+                        dcx, dcy = dx + dw / 2.0, dy + dh / 2.0
+                        if abs(bcx - dcx) < max(bw, dw) * 0.55 and abs(bcy - dcy) < max(bh, dh) * 0.55:
+                            is_dup = True
+                            break
+                    if not is_dup:
+                        deduped.append(box)
+
+                faces = [
+                    {"cx": round((x + fw / 2.0) / max(iw, 1), 3), "rel_h": round(fh / max(ih, 1), 3)}
+                    for x, y, fw, fh in deduped
+                ]
                 faces.sort(key=lambda f: f["cx"])
                 if faces:
                     info["face_count"] = len(faces)

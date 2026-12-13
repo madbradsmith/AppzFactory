@@ -39,8 +39,21 @@ function findWorkflowNodes(graph) {
 
 function findPositivePromptWidget(engineNode) {
   if (!engineNode?.widgets) return null;
-  const exact = engineNode.widgets.find((w) => w.name === "text" || w.name === "prompt" || w.name === "positive_prompt");
+  const exact = engineNode.widgets.find(
+    (w) =>
+      w.name === "text" ||
+      w.label === "text" ||
+      w.name === "prompt" ||
+      w.name === "positive_prompt"
+  );
   if (exact) return exact;
+  const textareaWidget = engineNode.widgets.find(
+    (w) =>
+      w.inputEl &&
+      w.inputEl.tagName === "TEXTAREA" &&
+      w.name !== "negative_prompt"
+  );
+  if (textareaWidget) return textareaWidget;
   const multiline = engineNode.widgets.find(
     (w) =>
       (w.type === "customtext" || w.type === "text" || w.type === "STRING") &&
@@ -49,6 +62,66 @@ function findPositivePromptWidget(engineNode) {
       w.name !== "end_time"
   );
   return multiline || engineNode.widgets[2] || null;
+}
+
+function setWidgetTextForce(widget, node, text) {
+  if (!widget) return false;
+  widget.value = text;
+  if (widget.inputEl) {
+    widget.inputEl.value = text;
+    widget.inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    widget.inputEl.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  if (typeof widget.callback === "function") {
+    try {
+      widget.callback(text, app.canvas, node, [0, 0], null);
+    } catch (_) {
+      try {
+        widget.callback(text);
+      } catch (_) {}
+    }
+  }
+  node?.setDirtyCanvas?.(true, true);
+  return true;
+}
+
+function injectPromptIntoEngine(engineNode, text) {
+  if (!engineNode) return false;
+  let injected = false;
+
+  // 1. Update proxy widget on the Subgraph node itself (Node 994)
+  const promptWidget = findPositivePromptWidget(engineNode);
+  if (promptWidget) {
+    injected = setWidgetTextForce(promptWidget, engineNode, text) || injected;
+  }
+
+  // 2. Also update the underlying CLIPTextEncode node (id 921) inside the subgraph
+  const subNodes = engineNode.subgraph?._nodes || engineNode.subgraph?.nodes || [];
+  for (const sn of subNodes) {
+    if (sn.id === 921 || (sn.type === "CLIPTextEncode" && sn.title !== "Negative Prompt")) {
+      const innerW = sn.widgets?.find((w) => w.name === "text") || sn.widgets?.[0];
+      if (innerW) {
+        injected = setWidgetTextForce(innerW, sn, text) || injected;
+      }
+    }
+  }
+
+  // 3. Fallback: update Node 994's DOM textarea directly if ComfyUI wrapped it in a custom element
+  if (engineNode.widgets) {
+    for (const w of engineNode.widgets) {
+      if (w.name === "text" && w.element) {
+        const ta = w.element.tagName === "TEXTAREA" ? w.element : w.element.querySelector?.("textarea");
+        if (ta) {
+          ta.value = text;
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+          ta.dispatchEvent(new Event("change", { bubbles: true }));
+          injected = true;
+        }
+      }
+    }
+  }
+
+  return injected;
 }
 
 app.registerExtension({
@@ -99,12 +172,11 @@ app.registerExtension({
             return;
           }
 
-          const promptWidget = findPositivePromptWidget(engineNode);
-          if (promptWidget) {
-            promptWidget.value = data.suggested_prompt || "";
-            if (typeof promptWidget.callback === "function") {
-              promptWidget.callback(promptWidget.value);
-            }
+          const promptText = data.suggested_prompt || "";
+          const injected = injectPromptIntoEngine(engineNode, promptText);
+          if (!injected && promptText) {
+            console.warn("[DirectorGate] Could not auto-locate prompt widget on engineNode:", engineNode?.widgets);
+            alert("Director's Gate Suggested Prompt (copy into text box):\n\n" + promptText);
           }
 
           // Reset accept_settings to Review (Yellow) so director reviews & edits before running

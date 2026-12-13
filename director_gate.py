@@ -39,10 +39,10 @@ class DirectorGateAutoDuration:
         frame_count = int(n * 8 + 1)
         duration_sec = round(frame_count / float(fps), 2)
 
-        # Pad audio tail with clean silence to the exact whole-second ceil boundary
-        # so AudioCrop (m:ss) never rejects end_time > audio_length AND never clips the last syllable
+        # Pad audio tail with clean silence (+0.5s safety margin past whole-second ceil boundary)
+        # so AudioCrop (m:ss) ALWAYS sees start_time < end_time < audio_length without clipping the last syllable
         total_secs = max(1, int(math.ceil(raw_sec)))
-        target_samples = int(round(total_secs * sample_rate))
+        target_samples = int(round((total_secs + 0.5) * sample_rate))
         cur_samples = waveform.shape[-1]
         if cur_samples < target_samples:
             import torch

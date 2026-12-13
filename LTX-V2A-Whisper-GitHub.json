@@ -81,7 +81,7 @@
         }
       ],
       "widgets_values": [
-        "GitHub-Fear-Test.mp3",
+        "",
         null
       ],
       "widgets_values_named": {
@@ -110,7 +110,7 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "# LTX-2 Audio to Video Workflow Guide\n\n> ⚠️ **Experimental Workflow** — This is a highly experimental workflow. Results are not guaranteed and may vary significantly between runs.\n\n## Overview\n\nThis workflow uses **audio files to generate video from a single image**. Rather than text-to-video or image-to-video in the traditional sense, you're providing an audio track that drives the video generation process.\n\n## Resolution Requirements\n\n- **Maximum Resolution:** 1600×900 — exceeding this limit will produce black videos\n- **If your output is black:** Stop your run immediately and reduce the resolution\n- **Aspect Ratio:** Your target resolution determines the aspect ratio of the final video, so choose dimensions that match your intended output format\n\n## Audio Requirements\n\n- **Minimum Length:** Your input audio must be at least **48 seconds long**\n- **Trimming:** Use the **Audio Crop** node to select which portion of your audio to use\n- **Selection Format:** Crop times are displayed in `m:ss` format (e.g., `0:00` to `0:48`)\n- **Important:** Ensure your selection is at least 48 seconds long, or the workflow will not have enough audio to complete the full generation\n- **Vocal Processing:** The workflow automatically separates vocals from the audio/music, then recombines them for the final output—this allows the video generation to react correctly to vocals\n\n## What to Expect\n\n- **Output Duration:** Up to 48 seconds of footage generated through sequential extension runs\n- **Progressive Previews:** The workflow sends preview outputs along the way, allowing you to monitor quality and stop early if the generation starts to degrade\n- **Variable Results:** Due to the experimental nature, some runs will produce better results than others\n\n## Prompting Tips\n\nPrompting is extremely powerful in this workflow—and requires careful attention.\n\n### Stay on Subject\n\nIf you want the video to remain focused on your subject, **explicitly mention the subject in your prompt**. Without reinforcement, the model may drift away from the original image content.\n\n**Example:**  \nIf your source image is a woman playing piano, include \"woman playing piano\" in your prompt throughout.\n\n### Avoid Scene Changes\n\nDescribing a different scene in your prompt will often cause the video to **immediately jump to that new scene**, which can break continuity. Be intentional—if you want smooth, coherent footage, keep your prompt consistent with the source image.\n\n## Workflow Tips\n\n1. **Start with a clear, well-composed source image** — The quality of your input image significantly affects output quality\n2. **Watch the previews** — If you notice the video falling apart (distortion, subject loss, incoherence), stop the workflow rather than waiting for the full 48 seconds\n3. **Iterate on prompts** — Small prompt changes can produce dramatically different results\n4. **Expect experimentation** — This workflow rewards trial and error; don't expect perfection on the first attempt\n\n## Summary\n\n| Aspect | Details |\n|--------|---------|\n| Modality | Audio → Video (from single image) |\n| Max Duration | 48 seconds |\n| Generation Method | Extension runs with previews |\n| Stability | Experimental |\n\n---\n\n*Remember: This is cutting-edge functionality. Embrace the experimentation and enjoy the creative possibilities!*"
+        "# Director's Gate — LTX-2.0 Audio-to-Video Quick Start\n\n## 4-Step Flow (Zero Baked-In Prompts)\n1. **Drop Reference Image (1A)** and **Voice Audio (1B)** (any duration — Director's Gate auto-calculates exact `8n + 1` frames and end time).\n2. Click **Suggest Prompt (Image + Audio)** on **Director's Gate (2)** — it inspects your image + transcribes your audio and populates the editable prompt box in **LTX-2.0 Engine (3)**.\n3. **Review & Edit the Prompt** (specify exact acting beats & keep listeners composed/serious on 2-shots), then toggle **accept_settings -> LOCKED IN (READY)** (group turns green).\n4. Click **Run** and grab your master render from **Final Video (4)**.\n\n## Prompting Rules\n- **Stay on Subject:** Keep the setting and characters consistent with your still image (no invented scene changes).\n- **2-Shot Listener Lock:** If one character laughs or reacts, explicitly lock the listening character's face (e.g., *\"passenger stays stone-faced and serious, never laughing\"*) so expressions don't bleed across faces.\n- **Resolution Guardrail:** Default `832x480` (16:9). Keep under `1600x900` to prevent black frames.\n"
       ],
       "widgets_values_named": {
         "text": "# LTX-2 Audio to Video Workflow Guide\n\n> ⚠️ **Experimental Workflow** — This is a highly experimental workflow. Results are not guaranteed and may vary significantly between runs.\n\n## Overview\n\nThis workflow uses **audio files to generate video from a single image**. Rather than text-to-video or image-to-video in the traditional sense, you're providing an audio track that drives the video generation process.\n\n## Resolution Requirements\n\n- **Maximum Resolution:** 1600×900 — exceeding this limit will produce black videos\n- **If your output is black:** Stop your run immediately and reduce the resolution\n- **Aspect Ratio:** Your target resolution determines the aspect ratio of the final video, so choose dimensions that match your intended output format\n\n## Audio Requirements\n\n- **Minimum Length:** Your input audio must be at least **48 seconds long**\n- **Trimming:** Use the **Audio Crop** node to select which portion of your audio to use\n- **Selection Format:** Crop times are displayed in `m:ss` format (e.g., `0:00` to `0:48`)\n- **Important:** Ensure your selection is at least 48 seconds long, or the workflow will not have enough audio to complete the full generation\n- **Vocal Processing:** The workflow automatically separates vocals from the audio/music, then recombines them for the final output—this allows the video generation to react correctly to vocals\n\n## What to Expect\n\n- **Output Duration:** Up to 48 seconds of footage generated through sequential extension runs\n- **Progressive Previews:** The workflow sends preview outputs along the way, allowing you to monitor quality and stop early if the generation starts to degrade\n- **Variable Results:** Due to the experimental nature, some runs will produce better results than others\n\n## Prompting Tips\n\nPrompting is extremely powerful in this workflow—and requires careful attention.\n\n### Stay on Subject\n\nIf you want the video to remain focused on your subject, **explicitly mention the subject in your prompt**. Without reinforcement, the model may drift away from the original image content.\n\n**Example:**  \nIf your source image is a woman playing piano, include \"woman playing piano\" in your prompt throughout.\n\n### Avoid Scene Changes\n\nDescribing a different scene in your prompt will often cause the video to **immediately jump to that new scene**, which can break continuity. Be intentional—if you want smooth, coherent footage, keep your prompt consistent with the source image.\n\n## Workflow Tips\n\n1. **Start with a clear, well-composed source image** — The quality of your input image significantly affects output quality\n2. **Watch the previews** — If you notice the video falling apart (distortion, subject loss, incoherence), stop the workflow rather than waiting for the full 48 seconds\n3. **Iterate on prompts** — Small prompt changes can produce dramatically different results\n4. **Expect experimentation** — This workflow rewards trial and error; don't expect perfection on the first attempt\n\n## Summary\n\n| Aspect | Details |\n|--------|---------|\n| Modality | Audio → Video (from single image) |\n| Max Duration | 48 seconds |\n| Generation Method | Extension runs with previews |\n| Stability | Experimental |\n\n---\n\n*Remember: This is cutting-edge functionality. Embrace the experimentation and enjoy the creative possibilities!*"
@@ -326,7 +326,7 @@
       "widgets_values": [
         "0:00",
         "0:09",
-        "As they sit in the car, the driver is revealing to the passenger. She doesn’t really know her. It seems normal at first everything is fine but then the passenger asks what do you mean and this makes the driver reactive with a laugh and ask what do I mean and then she gets completely serious and leans in real close to the passenger and the passenger just looks at her mouth closed and she says her last line he never even knew me.",
+        "",
         832,
         480,
         24,
@@ -449,11 +449,11 @@
       ],
       "widgets_values": [
         24,
-        true
+        false
       ],
       "widgets_values_named": {
         "fps": 24,
-        "accept_settings": true
+        "accept_settings": false
       },
       "shape": 1,
       "title": "Director's Gate (Auto-Duration)",
@@ -590,7 +590,7 @@
         500,
         930
       ],
-      "color": "#2a6f4e",
+      "color": "#b58b2a",
       "font_size": 24,
       "flags": {}
     },
@@ -1899,7 +1899,7 @@
               }
             ],
             "widgets_values": [
-              "the man is singing passionately"
+              ""
             ],
             "widgets_values_named": {
               "text": "the man is singing passionately"

@@ -11,13 +11,13 @@ try:
 except ImportError:
     IN_JUPYTER = False
 
-# Chromakey Green / Chrome Terminal Palette
-KEY_GREEN = "\033[38;2;46;255;78m"
-BRIGHT_LIME = "\033[38;2;120;255;140m"
-DARK_EMERALD = "\033[38;2;24;145;48m"
-CHROME_SILVER = "\033[38;2;215;224;232m"
-AMBER = "\033[38;2;255;204;51m"
-RED_ERR = "\033[38;2;255;72;72m"
+# Cinema Emerald / High-Contrast Terminal Palette (crisp on white Jupyter & dark terminals)
+KEY_GREEN = "\033[38;2;0;135;68m"
+BRIGHT_LIME = "\033[38;2;0;168;84m"
+DARK_EMERALD = "\033[38;2;15;118;110m"
+CHROME_SILVER = "\033[38;2;51;65;85m"
+AMBER = "\033[38;2;180;83;9m"
+RED_ERR = "\033[38;2;220;38;38m"
 DIM = "\033[90m"
 BOLD = "\033[1m"
 RESET = "\033[0m"

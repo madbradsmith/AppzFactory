@@ -305,6 +305,14 @@
             "name": "negative_prompt"
           },
           "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 2806
         }
       ],
       "outputs": [
@@ -445,14 +453,23 @@
           "links": [
             2805
           ]
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            2806
+          ]
         }
       ],
       "widgets_values": [
         24,
+        "",
         false
       ],
       "widgets_values_named": {
         "fps": 24,
+        "prompt": "",
         "accept_settings": false
       },
       "shape": 1,
@@ -552,6 +569,14 @@
       982,
       0,
       "VIDEO"
+    ],
+    [
+      2806,
+      1062,
+      5,
+      994,
+      9,
+      "STRING"
     ]
   ],
   "groups": [

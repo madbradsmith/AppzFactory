@@ -490,6 +490,14 @@ class DirectorGateAutoDuration:
             "required": {
                 "audio": ("AUDIO",),
                 "fps": ("FLOAT", {"default": 24.0, "min": 8.0, "max": 60.0, "step": 1.0}),
+                "prompt": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": True,
+                        "placeholder": "Click 'Suggest Prompt (Image + Audio)' below, or type your scene direction here...",
+                    },
+                ),
                 "accept_settings": (
                     "BOOLEAN",
                     {
@@ -501,12 +509,12 @@ class DirectorGateAutoDuration:
             }
         }
 
-    RETURN_TYPES = ("AUDIO", "STRING", "FLOAT", "INT", "FLOAT")
-    RETURN_NAMES = ("audio", "end_time", "duration_sec", "frame_count", "fps")
+    RETURN_TYPES = ("AUDIO", "STRING", "FLOAT", "INT", "FLOAT", "STRING")
+    RETURN_NAMES = ("audio", "end_time", "duration_sec", "frame_count", "fps", "prompt")
     FUNCTION = "execute"
     CATEGORY = "DirectorControls"
 
-    def execute(self, audio, fps, accept_settings):
+    def execute(self, audio, fps, prompt, accept_settings):
         if not accept_settings:
             raise ValueError(
                 "DIRECTOR GATE: Toggle 'accept_settings' ON inside the Yellow Director's Controls group to lock in your take before running."
@@ -536,7 +544,7 @@ class DirectorGateAutoDuration:
 
         end_time = f"{total_secs // 60}:{total_secs % 60:02d}"
 
-        return (audio, end_time, duration_sec, frame_count, float(fps))
+        return (audio, end_time, duration_sec, frame_count, float(fps), (prompt or "").strip())
 
 
 # Register live ComfyUI API endpoint for the "Suggest Prompt (Analyze Image + Audio)" button

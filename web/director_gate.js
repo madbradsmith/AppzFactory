@@ -173,10 +173,16 @@ app.registerExtension({
           }
 
           const promptText = data.suggested_prompt || "";
-          const injected = injectPromptIntoEngine(engineNode, promptText);
+          // Write directly into Director's Gate's own native multiline 'prompt' widget (wired straight into LTX-2.0 Engine)
+          const ownPromptWidget = node.widgets?.find((w) => w.name === "prompt");
+          let injected = false;
+          if (ownPromptWidget) {
+            injected = setWidgetTextForce(ownPromptWidget, node, promptText) || injected;
+          }
+          // Also sync Node 994 if not wired
+          injected = injectPromptIntoEngine(engineNode, promptText) || injected;
           if (!injected && promptText) {
-            console.warn("[DirectorGate] Could not auto-locate prompt widget on engineNode:", engineNode?.widgets);
-            alert("Director's Gate Suggested Prompt (copy into text box):\n\n" + promptText);
+            alert("Director's Gate Suggested Prompt:\n\n" + promptText);
           }
 
           // Reset accept_settings to Review (Yellow) so director reviews & edits before running

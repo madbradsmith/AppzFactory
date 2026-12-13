@@ -398,6 +398,20 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
     aud_info = _analyze_audio(audio_path)
     warnings = list(img_info["warnings"]) + list(aud_info["warnings"])
 
+    face_count = img_info["face_count"]
+    base_negative = (
+        "still image with no motion, cross-dissolve, camera cut, scene change, sudden zoom, "
+        "framing change, subtitles, text, watermark, exaggerated jaw movement, shouting, "
+        "distorted mouth, blurry, morphing"
+    )
+    if face_count >= 2:
+        suggested_negative = (
+            base_negative
+            + ", secondary person speaking out of turn, listener laughing along, expression bleed across faces"
+        )
+    else:
+        suggested_negative = base_negative
+
     # Optional Gemini multimodal path if user explicitly configured GEMINI_API_KEY
     gemini_prompt = _try_gemini_multimodal_prompt(image_path, audio_path)
     if gemini_prompt:
@@ -405,7 +419,8 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
             "ok": True,
             "engine": "gemini-2.5-flash-multimodal",
             "suggested_prompt": gemini_prompt,
-            "face_count": img_info["face_count"],
+            "suggested_negative_prompt": suggested_negative,
+            "face_count": face_count,
             "duration_sec": aud_info["duration_sec"],
             "delivery_mode": aud_info["delivery_mode"],
             "transcript": aud_info["full_transcript"],
@@ -413,20 +428,22 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
         }
 
     # 100% Local Zero-API-Key Prompt Synthesis (Faster-Whisper + OpenCV + Acoustic Analysis)
-    face_count = img_info["face_count"]
-    shot_scale = img_info["shot_scale"]
+    # CRITICAL: Never inject "close-up" or new framing — always lock to the exact reference still framing
+    # so LTX-2.0 never cross-dissolves or zooms away from the source shot.
     lighting = img_info["lighting"]
     delivery = aud_info["delivery_mode"]
     segments = aud_info["segments"]
 
     if face_count >= 2:
         subject_line = (
-            f"In a steady {shot_scale} with {lighting}, {face_count} people are in frame "
-            "(positioned left to right)."
+            f"Locked static camera matching the exact framing of the reference image in {lighting}, "
+            f"with zero cuts, zero zoom, and zero dissolves. All {face_count} people remain in their exact "
+            "positions from the reference image (left to right)."
         )
     else:
         subject_line = (
-            f"In a steady {shot_scale} with {lighting}, the subject holds natural eye contact "
+            f"Locked static camera matching the exact framing of the reference image in {lighting}, "
+            "with zero cuts, zero zoom, and zero dissolves. The subject remains in their exact position "
             "and delivers their lines with grounded presence."
         )
 
@@ -461,13 +478,11 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
         isolation_line = (
             "Only the active speaker's mouth moves for each spoken line; the listening subject "
             "remains completely composed and serious with a closed mouth, never mimicking the speaker's "
-            "expression or laughing along unless explicitly directed. "
-            "(Tip: specify which person is on the left vs. right if you want exact speaker lock.)"
+            "expression or laughing along unless explicitly directed."
         )
     else:
         isolation_line = (
-            "Smooth natural micro-expressions, crisp lip-sync matching every syllable, "
-            "and a locked camera with no scene cuts."
+            "Smooth natural micro-expressions and crisp lip-sync matching every syllable."
         )
 
     suggested = f"{subject_line} {dialogue_line} {isolation_line}".strip()
@@ -475,6 +490,7 @@ def build_suggested_prompt(image_path: Path | None, audio_path: Path | None) -> 
         "ok": True,
         "engine": "local-whisper-opencv" if segments else "local-acoustic-opencv",
         "suggested_prompt": suggested,
+        "suggested_negative_prompt": suggested_negative,
         "face_count": face_count,
         "duration_sec": aud_info["duration_sec"],
         "delivery_mode": delivery,
@@ -495,7 +511,15 @@ class DirectorGateAutoDuration:
                     {
                         "default": "",
                         "multiline": True,
-                        "placeholder": "Click 'Suggest Prompt (Image + Audio)' below, or type your scene direction here...",
+                        "placeholder": "Auto-fills when Image + Audio are loaded (editable)...",
+                    },
+                ),
+                "negative_prompt": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": True,
+                        "placeholder": "Auto-fills when Image + Audio are loaded (editable)...",
                     },
                 ),
                 "accept_settings": (
@@ -509,12 +533,12 @@ class DirectorGateAutoDuration:
             }
         }
 
-    RETURN_TYPES = ("AUDIO", "STRING", "FLOAT", "INT", "FLOAT", "STRING")
-    RETURN_NAMES = ("audio", "end_time", "duration_sec", "frame_count", "fps", "prompt")
+    RETURN_TYPES = ("AUDIO", "STRING", "FLOAT", "INT", "FLOAT", "STRING", "STRING")
+    RETURN_NAMES = ("audio", "end_time", "duration_sec", "frame_count", "fps", "prompt", "negative_prompt")
     FUNCTION = "execute"
     CATEGORY = "DirectorControls"
 
-    def execute(self, audio, fps, prompt, accept_settings):
+    def execute(self, audio, fps, prompt, negative_prompt, accept_settings):
         if not accept_settings:
             raise ValueError(
                 "DIRECTOR GATE: Toggle 'accept_settings' ON inside the Yellow Director's Controls group to lock in your take before running."
@@ -544,7 +568,15 @@ class DirectorGateAutoDuration:
 
         end_time = f"{total_secs // 60}:{total_secs % 60:02d}"
 
-        return (audio, end_time, duration_sec, frame_count, float(fps), (prompt or "").strip())
+        return (
+            audio,
+            end_time,
+            duration_sec,
+            frame_count,
+            float(fps),
+            (prompt or "").strip(),
+            (negative_prompt or "").strip(),
+        )
 
 
 # Register live ComfyUI API endpoint for the "Suggest Prompt (Analyze Image + Audio)" button

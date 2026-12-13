@@ -304,7 +304,7 @@
           "widget": {
             "name": "negative_prompt"
           },
-          "link": null
+          "link": 2807
         },
         {
           "name": "text",
@@ -344,7 +344,7 @@
         "gemma_3_12B_it_fp8_scaled.safetensors",
         "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
         217,
-        "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+        ""
       ],
       "widgets_values_named": {
         "start_time": "0:00",
@@ -359,7 +359,7 @@
         "clip_name1": "gemma_3_12B_it_fp8_scaled.safetensors",
         "clip_name2": "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
         "frame_count": 217,
-        "negative_prompt": "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+        "negative_prompt": ""
       },
       "title": "LTX-2.0 Audio-to-Video Engine (Double-Click to Open)",
       "color": "#2b4f73",
@@ -460,16 +460,25 @@
           "links": [
             2806
           ]
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "links": [
+            2807
+          ]
         }
       ],
       "widgets_values": [
         24,
+        "",
         "",
         false
       ],
       "widgets_values_named": {
         "fps": 24,
         "prompt": "",
+        "negative_prompt": "",
         "accept_settings": false
       },
       "shape": 1,
@@ -576,6 +585,14 @@
       5,
       994,
       9,
+      "STRING"
+    ],
+    [
+      2807,
+      1062,
+      6,
+      994,
+      8,
       "STRING"
     ]
   ],
@@ -1037,10 +1054,10 @@
             ],
             "title": "Negative Prompt",
             "widgets_values": [
-              "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+              ""
             ],
             "widgets_values_named": {
-              "text": "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+              "text": ""
             },
             "color": "#5c2323",
             "bgcolor": "#331313"

@@ -39,8 +39,18 @@ class DirectorGateAutoDuration:
         frame_count = int(n * 8 + 1)
         duration_sec = round(frame_count / float(fps), 2)
 
-        # Format m:ss for AudioCrop
-        total_secs = int(math.ceil(raw_sec))
+        # Pad audio tail with clean silence to the exact whole-second ceil boundary
+        # so AudioCrop (m:ss) never rejects end_time > audio_length AND never clips the last syllable
+        total_secs = max(1, int(math.ceil(raw_sec)))
+        target_samples = int(round(total_secs * sample_rate))
+        cur_samples = waveform.shape[-1]
+        if cur_samples < target_samples:
+            import torch
+            pad_shape = list(waveform.shape[:-1]) + [target_samples - cur_samples]
+            silence = torch.zeros(pad_shape, dtype=waveform.dtype, device=waveform.device)
+            waveform = torch.cat([waveform, silence], dim=-1)
+            audio = {**audio, "waveform": waveform}
+
         end_time = f"{total_secs // 60}:{total_secs % 60:02d}"
 
         return (audio, end_time, duration_sec, frame_count, float(fps))

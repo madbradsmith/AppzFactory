@@ -13,12 +13,12 @@ cat << 'EOF' > /tmp/setup_ltx2.sh
 set -e
 
 export HF_TOKEN="YOUR_HF_TOKEN_HERE"
-DIRECTOR_GATE_REPO="[https://github.com/madbradsmith/AppzFactory.git](https://github.com/madbradsmith/AppzFactory.git)"
-WORKFLOW_URL="[https://raw.githubusercontent.com/madbradsmith/AppzFactory/refs/heads/main/LTX-V2A-Whisper-GitHub.json](https://raw.githubusercontent.com/madbradsmith/AppzFactory/refs/heads/main/LTX-V2A-Whisper-GitHub.json)"
+DIRECTOR_GATE_REPO="https://github.com/madbradsmith/AppzFactory.git"
+WORKFLOW_URL="https://raw.githubusercontent.com/madbradsmith/AppzFactory/refs/heads/main/LTX-V2A-Whisper-GitHub.json"
 
 export COMFY_DIR="${COMFY_DIR:-$( [ -d /workspace/ComfyUI ] && echo /workspace/ComfyUI || ( [ -d /opt/ComfyUI ] && echo /opt/ComfyUI || echo ~/ComfyUI ) )}"
 PY_BIN="${PY_BIN:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || which python3 )}"
-echo "[*] ComfyUI: $COMFY_DIR \vert{} Python:$PY_BIN"
+echo "[*] ComfyUI: $COMFY_DIR | Python:$PY_BIN"
 
 mkdir -p "$COMFY_DIR/custom_nodes" \
          "$COMFY_DIR/models/diffusion_models" \
@@ -32,7 +32,7 @@ echo "[*] Installing pinned PyTorch CUDA 12.8 stack..."
   torch==2.11.0+cu128 \
   torchvision==0.26.0+cu128 \
   torchaudio==2.11.0+cu128 \
-  --index-url [https://download.pytorch.org/whl/cu128](https://download.pytorch.org/whl/cu128)
+  --index-url https://download.pytorch.org/whl/cu128
 
 "$PY_BIN" -m pip install -q --root-user-action=ignore soundfile "librosa>=0.10.2,<1" moviepy einops accelerate
 
@@ -46,15 +46,15 @@ git -C "$COMFY_DIR" checkout -f -B master origin/master
 echo "[*] Installing custom nodes..."
 cd "$COMFY_DIR/custom_nodes"
 for repo in \
-  "[https://github.com/Lightricks/ComfyUI-LTXVideo.git](https://github.com/Lightricks/ComfyUI-LTXVideo.git)" \
-  "[https://github.com/kijai/ComfyUI-KJNodes.git](https://github.com/kijai/ComfyUI-KJNodes.git)" \
-  "[https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git)" \
-  "[https://github.com/cubiq/ComfyUI_essentials.git](https://github.com/cubiq/ComfyUI_essentials.git)" \
-  "[https://github.com/christian-byrne/audio-separation-nodes-comfyui.git](https://github.com/christian-byrne/audio-separation-nodes-comfyui.git)" \
+  "https://github.com/Lightricks/ComfyUI-LTXVideo.git" \
+  "https://github.com/kijai/ComfyUI-KJNodes.git" \
+  "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git" \
+  "https://github.com/cubiq/ComfyUI_essentials.git" \
+  "https://github.com/christian-byrne/audio-separation-nodes-comfyui.git" \
   "$DIRECTOR_GATE_REPO"
 do
   dir=$(basename "$repo" .git)
-  if [ ! -d "$dir" ]; then git clone -q "$repo"; else git -C "$dir" pull -q --ff-only || true; fi
+  if [ ! -d "$dir" ]; then git clone -q "$repo"; else git -C "$dir" fetch -q origin && git -C "$dir" reset -q --hard origin/HEAD || git -C "$dir" pull -q --ff-only || true; fi
   [ -f "$dir/requirements.txt" ] && "$PY_BIN" -m pip install -q --root-user-action=ignore --upgrade-strategy only-if-needed -r "$dir/requirements.txt"
 done
 
@@ -84,11 +84,11 @@ if [ -f "$HUD_SCRIPT" ]; then
 else
   echo "[!] hud_downloader.py not found in AppzFactory repo yet; falling back to wget..."
   AUTH_HEADER="Authorization: Bearer $HF_TOKEN"
-  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors" "[https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors](https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors)"
-  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/vae/LTX2_video_vae_bf16.safetensors" "[https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_video_vae_bf16.safetensors](https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_video_vae_bf16.safetensors)"
-  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/vae/LTX2_audio_vae_bf16.safetensors" "[https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_audio_vae_bf16.safetensors](https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_audio_vae_bf16.safetensors)"
-  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors" "[https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors)"
-  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors" "[https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors](https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors)"
+  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors" "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors"
+  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/vae/LTX2_video_vae_bf16.safetensors" "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_video_vae_bf16.safetensors"
+  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/vae/LTX2_audio_vae_bf16.safetensors" "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/VAE/LTX2_audio_vae_bf16.safetensors"
+  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors" "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors"
+  wget --progress=dot:giga -c --header="$AUTH_HEADER" -O "$COMFY_DIR/models/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors" "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors"
 fi
 
 # 6. Restart ComfyUI and verify models + audio nodes + Director Gate
@@ -96,9 +96,9 @@ supervisorctl restart comfyui
 echo "[*] Waiting for ComfyUI server to finish booting..."
 for i in $(seq 1 30); do
   for port in 18188 8188; do
-    if curl -s "[http://127.0.0.1](http://127.0.0.1):${port}/object_info/UNETLoader" | grep -q "ltx-2-19b-distilled_transformer_only_bf16.safetensors" && \
-       curl -s "[http://127.0.0.1](http://127.0.0.1):${port}/object_info/AudioSeparation" | grep -q "AudioSeparation" && \
-       curl -s "[http://127.0.0.1](http://127.0.0.1):${port}/object_info/DirectorGateAutoDuration" | grep -q "DirectorGateAutoDuration"; then
+    if curl -s "http://127.0.0.1:${port}/object_info/UNETLoader" | grep -q "ltx-2-19b-distilled_transformer_only_bf16.safetensors" && \
+       curl -s "http://127.0.0.1:${port}/object_info/AudioSeparation" | grep -q "AudioSeparation" && \
+       curl -s "http://127.0.0.1:${port}/object_info/DirectorGateAutoDuration" | grep -q "DirectorGateAutoDuration"; then
       echo "✅ ALL 5 LTX-2.0 MODELS + AUDIO SEPARATION + DIRECTOR GATE VERIFIED IN COMFYUI (port ${port})!"
       echo "   Refresh ComfyUI (Ctrl+Shift+R), open LTX-V2A-Whisper-GitHub.json from Workflows,"
       echo "   upload your image + audio, toggle ACCEPT SETTINGS, and click Run!"

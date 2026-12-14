@@ -122,14 +122,16 @@ function attachDirectorGateBehavior(node) {
   if (!isFusedDirectorGateNode(node)) return;
   node.__madbradDirectorGateAttached = true;
 
+  const ownerGraph = () => node.graph || app.graph;
+
   const acceptWidget = node.widgets?.find((w) => w.name === "accept_settings");
   if (acceptWidget) {
     const origCallback = acceptWidget.callback;
     acceptWidget.callback = function (value) {
-      syncDirectorGroupColor(app.graph, Boolean(value));
+      syncDirectorGroupColor(ownerGraph(), Boolean(value));
       if (origCallback) return origCallback.apply(this, arguments);
     };
-    setTimeout(() => syncDirectorGroupColor(app.graph, Boolean(acceptWidget.value)), 150);
+    setTimeout(() => syncDirectorGroupColor(ownerGraph(), Boolean(acceptWidget.value)), 150);
   }
 
   let inFlight = false;
@@ -137,7 +139,8 @@ function attachDirectorGateBehavior(node) {
 
   async function runSuggestPrompt(isManual = false) {
     if (inFlight) return;
-    const { ready, image_name, storyboard_images, audio_name } = hasValidInputs(app.graph, node);
+    const g = ownerGraph();
+    const { ready, image_name, storyboard_images, audio_name } = hasValidInputs(g, node);
     if (!ready) {
       if (isManual) {
         alert("Director's Gate: Load a Reference Image (1A) and Voice Audio (1B) first.");
@@ -209,11 +212,12 @@ function attachDirectorGateBehavior(node) {
 
   // Auto-trigger whenever THIS tower's image + audio are both present and change
   const pollTimer = setInterval(() => {
-    if (!app.graph?._nodes?.includes(node)) {
+    const g = ownerGraph();
+    if (!g?._nodes?.includes(node)) {
       clearInterval(pollTimer);
       return;
     }
-    const { ready, storyboard_images, audio_name } = hasValidInputs(app.graph, node);
+    const { ready, storyboard_images, audio_name } = hasValidInputs(g, node);
     if (ready) {
       const pairKey = `${storyboard_images.join(",")}|${audio_name}`;
       if (pairKey !== lastAnalyzedKey && !inFlight) {
@@ -233,6 +237,18 @@ app.registerExtension({
   async afterConfigureGraph() {
     for (const node of app.graph?._nodes || []) {
       attachDirectorGateBehavior(node);
+      if (node.subgraph?._nodes) {
+        for (const inner of node.subgraph._nodes) {
+          attachDirectorGateBehavior(inner);
+        }
+      }
+    }
+    if (app.graph?.subgraphs && typeof app.graph.subgraphs.values === "function") {
+      for (const sg of app.graph.subgraphs.values()) {
+        for (const inner of sg._nodes || []) {
+          attachDirectorGateBehavior(inner);
+        }
+      }
     }
   },
 });

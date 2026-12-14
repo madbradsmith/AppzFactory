@@ -465,6 +465,7 @@ app.registerExtension({
       "gap:10px",
       "width:100%",
       "height:100%",
+      "overflow-y:auto",
       "box-sizing:border-box",
       "padding:12px",
       "background:#0a110e",
@@ -575,7 +576,56 @@ app.registerExtension({
       }
     );
 
-    actions.append(syncAllAudioBtn, autoArmBtn, viewL2Btn, snapL1Btn);
+    const autoPromptAllBtn = makeTopBtn(
+      "✨ Auto-Prompt Armed",
+      "#172554",
+      "#3b82f6",
+      "#bfdbfe",
+      async () => {
+        const towers = discoverTowers(app.graph);
+        const targets = [];
+        for (let i = 1; i <= 12; i++) {
+          const t = towers[i];
+          if (t && isTowerArmed(t) && hasRealImage(getTowerImage(t)) && getTowerAudio(t)) {
+            targets.push(t);
+          }
+        }
+        if (!targets.length) {
+          alert("Arm at least one tower with a real image + audio first.");
+          return;
+        }
+        autoPromptAllBtn.disabled = true;
+        let done = 0;
+        autoPromptAllBtn.textContent = `⏳ Auto-Prompting 0/${targets.length}...`;
+        for (const t of targets) {
+          const imgName = getTowerImage(t);
+          const audName = getTowerAudio(t);
+          try {
+            const resp = await fetch("/director_gate/suggest_prompt", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ image_name: imgName, storyboard_images: [imgName], audio_name: audName }),
+            });
+            const data = await resp.json();
+            if (resp.ok && data.ok && data.suggested_prompt && t.gateNode) {
+              const pw = getWidget(t.gateNode, ["text", "prompt"]) || t.gateNode.widgets?.[0];
+              const aw = getWidget(t.gateNode, ["accept_settings"]);
+              if (pw) setWidgetValue(t.gateNode, pw, data.suggested_prompt);
+              if (aw) setWidgetValue(t.gateNode, aw, true);
+            }
+          } catch (err) {
+            console.error(`[LAMBDirectorDeck] Auto-prompt T${t.num} error:`, err);
+          }
+          done++;
+          autoPromptAllBtn.textContent = `⏳ Auto-Prompting ${done}/${targets.length}...`;
+        }
+        autoPromptAllBtn.disabled = false;
+        autoPromptAllBtn.textContent = "✨ Auto-Prompt Armed";
+        renderDeck();
+      }
+    );
+
+    actions.append(syncAllAudioBtn, autoPromptAllBtn, autoArmBtn, viewL2Btn, snapL1Btn);
     topBar.append(titleWrap, actions);
     root.appendChild(topBar);
 
@@ -889,9 +939,9 @@ app.registerExtension({
       hideOnZoom: false,
     });
 
-    // Lock comfortable full-screen 4x3 Director's Deck dimensions
-    if (node.size[0] < 1380 || node.size[1] < 800) {
-      node.setSize([1440, 840]);
+    // Lock comfortable full-screen 4x3 Director's Deck dimensions (zero bottom-row clipping)
+    if (node.size[0] < 1380 || node.size[1] < 900) {
+      node.setSize([1440, 920]);
     }
 
     const onRefresh = () => renderDeck();

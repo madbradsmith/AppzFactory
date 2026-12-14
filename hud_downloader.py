@@ -128,7 +128,7 @@ def play_directors_gate_typewriter(wpm: float = 45.0) -> None:
         time.sleep(0.25)
 
 
-def build_banner(staged_models: set[str] | None = None) -> str:
+def build_banner(staged_models: set[str] | None = None, include_art: bool = False) -> str:
     staged = staged_models or set()
     model_lines = []
     for name in REQUIRED_MODELS:
@@ -138,12 +138,9 @@ def build_banner(staged_models: set[str] | None = None) -> str:
             model_lines.append(f"  {KEY_GREEN}• {CHROME_SILVER}{name}{RESET}")
     models_block = "\n".join(model_lines)
     dialog_block = "\n".join(PIPELINE_DIALOG_LINES)
-    art_block = "\n".join(BANNER_ART_LINES)
+    art_prefix = f"{KEY_GREEN}{BOLD}\n" + "\n".join(BANNER_ART_LINES) + f"\n{RESET}\n" if include_art else ""
 
-    return f"""{KEY_GREEN}{BOLD}
-{art_block}
-{RESET}
-{dialog_block}
+    return f"""{art_prefix}{dialog_block}
 
 {DARK_EMERALD}  APPZFACTORY • LAMB v2 • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
 {BRIGHT_LIME}  ⚡ Powered by ComfyUI  {KEY_GREEN}•  Director's Gate{RESET}
@@ -159,7 +156,7 @@ def render_hud(
 ) -> None:
     if IN_JUPYTER:
         clear_output(wait=True)
-        print(build_banner(staged_models))
+        print(build_banner(staged_models, include_art=True))
         for item in milestones:
             print(item)
         if active_line:

@@ -1,7 +1,7 @@
 {
   "id": "36178b2d-af8c-4ff6-a086-49c8f273d2c9",
   "revision": 0,
-  "last_node_id": 9001,
+  "last_node_id": 9002,
   "last_link_id": 0,
   "nodes": [
     {
@@ -34,12 +34,12 @@
       "id": 9001,
       "type": "a1b2c3d4-1212-4a00-8b00-000000001200",
       "pos": [
-        1490,
-        280
+        1475,
+        240
       ],
       "size": [
-        340,
-        220
+        380,
+        360
       ],
       "flags": {},
       "order": 1,
@@ -53,6 +53,32 @@
       "widgets_values": [],
       "color": "#3d2f12",
       "bgcolor": "#1a1408"
+    },
+    {
+      "id": 9002,
+      "type": "LAMBDailiesWall",
+      "pos": [
+        1890,
+        0
+      ],
+      "size": [
+        920,
+        920
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "LEVEL 1 // LAMB DAILIES OUTPUT WALL (LIVE MONITOR)",
+      "properties": {
+        "Node name for S&R": "LAMBDailiesWall"
+      },
+      "widgets_values": [
+        "4x3 Live Dailies Wall"
+      ],
+      "color": "#1a2e25",
+      "bgcolor": "#0a110e"
     }
   ],
   "links": [],

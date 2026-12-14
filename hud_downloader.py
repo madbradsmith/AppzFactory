@@ -48,6 +48,86 @@ WGET_PROGRESS_RE = re.compile(
 )
 
 
+BANNER_ART_LINES = [
+    " ██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ███████╗     ██████╗  █████╗ ████████╗███████╗",
+    " ██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝    ██╔════╝ ██╔══██╗╚══██╔══╝██╔════╝",
+    " ██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝███████╗    ██║  ███╗███████║   ██║   █████╗  ",
+    " ██║  ██║██║██╔══██╗██╔════╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  ",
+    " ██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║███████║    ╚██████╔╝██║  ██║   ██║   ███████╗",
+    " ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝",
+]
+
+
+BANNER_GLYPH_ENDS = [9, 12, 20, 28, 36, 45, 54, 62, 70, 83, 91, 100, 108]
+
+
+def _glyph_end_columns(lines: list[str]) -> list[int]:
+    """Return exact column end-indices for each of the 13 block letters in DIRECTORS GATE."""
+    max_len = max(len(line) for line in lines)
+    return [min(c, max_len) for c in BANNER_GLYPH_ENDS]
+
+
+def play_directors_gate_typewriter(wpm: float = 45.0) -> None:
+    """Cinematic ~45 WPM typewriter reveal of the DIRECTOR'S GATE banner."""
+    if os.getenv("DIRECTOR_GATE_SKIP_INTRO") == "1":
+        return
+
+    # 45 WPM = 225 chars/min = ~0.267s per block letter (~3.8s total for 13 letters)
+    char_delay = 60.0 / (max(wpm, 10.0) * 5.0)
+    ends = _glyph_end_columns(BANNER_ART_LINES)
+    max_len = max(len(line) for line in BANNER_ART_LINES)
+    padded = [line.ljust(max_len) for line in BANNER_ART_LINES]
+    num_rows = len(padded)
+
+    if not IN_JUPYTER:
+        # Reserve vertical space for in-place ANSI redraw
+        sys.stdout.write("\n" * (num_rows + 1))
+        sys.stdout.flush()
+
+    prev_end = 0
+    for idx, end_col in enumerate(ends):
+        # Slight extra beat across the word space between DIRECTORS and GATE
+        if idx > 0 and (end_col - prev_end) > 12:
+            time.sleep(char_delay * 0.65)
+        prev_end = end_col
+
+        cursor = f"{BRIGHT_LIME}▌{RESET}" if idx < len(ends) - 1 else ""
+        frame_lines = [
+            f"{KEY_GREEN}{BOLD}{row[:end_col]}{RESET}{cursor if r == num_rows - 2 else ''}"
+            for r, row in enumerate(padded)
+        ]
+        frame = "\n".join(frame_lines)
+
+        if IN_JUPYTER:
+            clear_output(wait=True)
+            print(frame)
+            sys.stdout.flush()
+        else:
+            sys.stdout.write(f"\033[{num_rows}A")
+            for fl in frame_lines:
+                sys.stdout.write(f"\r\033[2K{fl}\n")
+            sys.stdout.flush()
+
+        time.sleep(char_delay)
+
+    tagline = "  APPZFACTORY • LAMB v2 • DIRECTOR'S GATE // BUILT BY MADBRAD & HIS AI AGENTS"
+    if IN_JUPYTER:
+        clear_output(wait=True)
+        print(f"{KEY_GREEN}{BOLD}" + "\n".join(BANNER_ART_LINES) + f"{RESET}\n")
+        print(f"{DARK_EMERALD}{tagline}{RESET}")
+        sys.stdout.flush()
+        time.sleep(0.35)
+    else:
+        sys.stdout.write("\n")
+        for ch in tagline:
+            sys.stdout.write(f"{DARK_EMERALD}{ch}{RESET}")
+            sys.stdout.flush()
+            time.sleep(0.018)
+        sys.stdout.write("\n\n")
+        sys.stdout.flush()
+        time.sleep(0.25)
+
+
 def build_banner(staged_models: set[str] | None = None) -> str:
     staged = staged_models or set()
     model_lines = []
@@ -58,18 +138,14 @@ def build_banner(staged_models: set[str] | None = None) -> str:
             model_lines.append(f"  {KEY_GREEN}• {CHROME_SILVER}{name}{RESET}")
     models_block = "\n".join(model_lines)
     dialog_block = "\n".join(PIPELINE_DIALOG_LINES)
+    art_block = "\n".join(BANNER_ART_LINES)
 
     return f"""{KEY_GREEN}{BOLD}
- ██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ███████╗     ██████╗  █████╗ ████████╗███████╗
- ██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝    ██╔════╝ ██╔══██╗╚══██╔══╝██╔════╝
- ██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝███████╗    ██║  ███╗███████║   ██║   █████╗  
- ██║  ██║██║██╔══██╗██╔════╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  
- ██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║███████║    ╚██████╔╝██║  ██║   ██║   ███████╗
- ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝
+{art_block}
 {RESET}
 {dialog_block}
 
-{DARK_EMERALD}  APPZFACTORY • SHORTZFACTORY • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
+{DARK_EMERALD}  APPZFACTORY • LAMB v2 • LTX-2.0 / WHISPER WEIGHTS PIPELINE{RESET}
 {BRIGHT_LIME}  ⚡ Powered by ComfyUI  {KEY_GREEN}•  Director's Gate{RESET}
 {CHROME_SILVER}{BOLD}  Required Models (5):{RESET}
 {models_block}
@@ -122,6 +198,7 @@ def download_manifest(manifest: list[dict], hf_token: str = "") -> None:
     staged_models: set[str] = set()
     total = len(manifest)
 
+    play_directors_gate_typewriter(wpm=45.0)
     if not IN_JUPYTER:
         print(build_banner(staged_models))
 

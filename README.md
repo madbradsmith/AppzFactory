@@ -18,6 +18,41 @@ WORKFLOW_URL="https://raw.githubusercontent.com/madbradsmith/AppzFactory/refs/he
 
 export COMFY_DIR="${COMFY_DIR:-$( [ -d /workspace/ComfyUI ] && echo /workspace/ComfyUI || ( [ -d /opt/ComfyUI ] && echo /opt/ComfyUI || echo ~/ComfyUI ) )}"
 PY_BIN="${PY_BIN:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || which python3 )}"
+
+# 0. Cinematic ~45 WPM Typewriter DIRECTOR'S GATE Reveal
+"$PY_BIN" - << 'PYEOF'
+import sys, time
+G, L, D, B, R = "\033[38;2;0;135;68m", "\033[38;2;0;168;84m", "\033[38;2;15;118;110m", "\033[1m", "\033[0m"
+ART = [
+    " ██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ███████╗     ██████╗  █████╗ ████████╗███████╗",
+    " ██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝    ██╔════╝ ██╔══██╗╚══██╔══╝██╔════╝",
+    " ██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝███████╗    ██║  ███╗███████║   ██║   █████╗  ",
+    " ██║  ██║██║██╔══██╗██╔════╝  ██║        ██║   ██║   ██║██╔══██╗╚════██║    ██║   ██║██╔══██║   ██║   ██╔══╝  ",
+    " ██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║███████║    ╚██████╔╝██║  ██║   ██║   ███████╗",
+    " ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝",
+]
+W = max(len(x) for x in ART)
+P = [x.ljust(W) for x in ART]
+ends = [9, 12, 20, 28, 36, 45, 54, 62, 70, 83, 91, 100, 108]
+delay = 60.0 / (45.0 * 5.0)
+sys.stdout.write("\n" * (len(P) + 1)); sys.stdout.flush()
+prev = 0
+for i, e in enumerate(ends):
+    if i == 9: time.sleep(delay * 0.75)
+    prev = e
+    cur = f"{L}▌{R}" if i < len(ends) - 1 else ""
+    sys.stdout.write(f"\033[{len(P)}A")
+    for idx, row in enumerate(P):
+        sys.stdout.write(f"\r\033[2K{G}{B}{row[:e]}{R}{cur if idx == len(P) - 2 else ''}\n")
+    sys.stdout.flush()
+    time.sleep(delay)
+tag = "  APPZFACTORY • LAMB v2 • DIRECTOR'S GATE // BUILT BY MADBRAD & HIS AI AGENTS"
+sys.stdout.write("\n")
+for ch in tag:
+    sys.stdout.write(f"{D}{ch}{R}"); sys.stdout.flush(); time.sleep(0.018)
+sys.stdout.write("\n\n"); sys.stdout.flush()
+PYEOF
+
 echo "[*] ComfyUI: $COMFY_DIR | Python:$PY_BIN"
 
 mkdir -p "$COMFY_DIR/custom_nodes" \
@@ -26,14 +61,9 @@ mkdir -p "$COMFY_DIR/custom_nodes" \
          "$COMFY_DIR/models/text_encoders" \
          "$COMFY_DIR/user/default/workflows"
 
-# 1. Pin matching PyTorch + torchvision + torchaudio (CUDA 12.8 for RTX 5090) FIRST
-echo "[*] Installing pinned PyTorch CUDA 12.8 stack..."
-"$PY_BIN" -m pip install -q --root-user-action=ignore --force-reinstall --no-deps \
-  torch==2.11.0+cu128 \
-  torchvision==0.26.0+cu128 \
-  torchaudio==2.11.0+cu128 \
-  --index-url https://download.pytorch.org/whl/cu128
-
+# 1. Preserve native CUDA 13 / container PyTorch stack (only install audio/video deps)
+echo "[*] Verifying native PyTorch stack & installing audio/video deps..."
+"$PY_BIN" -c "import torch; print('[+] Native Torch:', torch.__version__, 'CUDA:', torch.version.cuda)"
 "$PY_BIN" -m pip install -q --root-user-action=ignore soundfile "librosa>=0.10.2,<1" moviepy einops accelerate
 
 # 2. Switch ComfyUI off detached tag onto master & update core
@@ -80,7 +110,7 @@ print('[+] Verified AudioSeparation & AudioCrop imported cleanly!')
 # 5. Stage all 5 LTX-2.0 models with the Director's Gate HUD
 HUD_SCRIPT="$COMFY_DIR/custom_nodes/AppzFactory/hud_downloader.py"
 if [ -f "$HUD_SCRIPT" ]; then
-  "$PY_BIN" "$HUD_SCRIPT"
+  DIRECTOR_GATE_SKIP_INTRO=1 "$PY_BIN" "$HUD_SCRIPT"
 else
   echo "[!] hud_downloader.py not found in AppzFactory repo yet; falling back to wget..."
   AUTH_HEADER="Authorization: Bearer $HF_TOKEN"

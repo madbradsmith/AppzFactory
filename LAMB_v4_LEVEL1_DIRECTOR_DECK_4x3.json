@@ -1,65 +1,132 @@
 {
-  "id": "36178b2d-af8c-4ff6-a086-49c8f273d2c9",
-  "revision": 0,
-  "last_node_id": 9002,
-  "last_link_id": 0,
+  "last_node_id": 20071,
+  "last_link_id": 200076,
   "nodes": [
     {
       "id": 9000,
       "type": "LAMBDirectorDeck",
       "pos": [
-        0,
-        0
+        -216.49193208119715,
+        -62.19905446200892
       ],
       "size": [
-        1440,
-        920
+        966.2278008078151,
+        879.2116649702091
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "LEVEL 1 // LAMB DIRECTOR'S DECK (12-SHOT CONSOLE)",
       "properties": {
         "Node name for S&R": "LAMBDirectorDeck"
       },
+      "inputs": [],
+      "outputs": [],
+      "title": "LAYER 1 // EVOLUM STUDIO \u2014 DIRECTOR'S DECK (12-SHOT CONSOLE)",
       "widgets_values": [
-        "4x3 (12-Tower LAMB Suite)"
+        "4x3 (12-Tower LAMB Suite)",
+        ""
       ],
-      "color": "#1a2e25",
-      "bgcolor": "#0a110e"
+      "widgets_values_named": {
+        "deck_layout": "4x3 (12-Tower LAMB Suite)",
+        "lamb_director_deck": ""
+      },
+      "color": "#0d1b15",
+      "bgcolor": "#08120e"
     },
     {
       "id": 9001,
       "type": "a1b2c3d4-1212-4a00-8b00-000000001200",
       "pos": [
-        1475,
-        240
+        -216.4919320811971,
+        -395.42635594442356
       ],
       "size": [
-        380,
-        360
+        1886.2278008078151,
+        303.22730148241465
       ],
       "flags": {},
       "order": 1,
       "mode": 0,
+      "properties": {
+        "proxyWidgets": [],
+        "previewExposures": [
+          {
+            "name": "audioUI",
+            "sourceNodeId": "10002",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_1",
+            "sourceNodeId": "10041",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_2",
+            "sourceNodeId": "10080",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_3",
+            "sourceNodeId": "10119",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_4",
+            "sourceNodeId": "10158",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_5",
+            "sourceNodeId": "10197",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_6",
+            "sourceNodeId": "10236",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_7",
+            "sourceNodeId": "10275",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_8",
+            "sourceNodeId": "10314",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_9",
+            "sourceNodeId": "10353",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_10",
+            "sourceNodeId": "10392",
+            "sourcePreviewName": "audioUI"
+          },
+          {
+            "name": "audioUI_11",
+            "sourceNodeId": "10431",
+            "sourcePreviewName": "audioUI"
+          }
+        ]
+      },
       "inputs": [],
       "outputs": [],
-      "title": "LEVEL 2 // LAMB 12-TOWER STUDIO (Double-Click to Dive In)",
-      "properties": {
-        "proxyWidgets": []
+      "title": "LAYER 1 // EVOLUM STUDIO \u2014 ENGINE CORE (OPEN LAYER 2 SCHEMATIC)",
+      "widgets_values_named": {
+        "lamb_l2_faceplate": ""
       },
-      "widgets_values": [],
-      "color": "#3d2f12",
-      "bgcolor": "#1a1408"
+      "color": "#0d1b15",
+      "bgcolor": "#08120e"
     },
     {
       "id": 9002,
       "type": "LAMBDailiesWall",
       "pos": [
-        1890,
-        0
+        749.735868726618,
+        -62.19905446200892
       ],
       "size": [
         920,
@@ -68,21 +135,29 @@
       "flags": {},
       "order": 2,
       "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "LEVEL 1 // LAMB DAILIES OUTPUT WALL (LIVE MONITOR)",
       "properties": {
         "Node name for S&R": "LAMBDailiesWall"
       },
+      "inputs": [],
+      "outputs": [],
+      "title": "LAYER 1 // EVOLUM STUDIO \u2014 DAILIES WALL (LIVE MONITOR)",
       "widgets_values": [
-        "4x3 Live Dailies Wall"
+        "4x3 Live Dailies Wall",
+        ""
       ],
-      "color": "#1a2e25",
-      "bgcolor": "#0a110e"
+      "widgets_values_named": {
+        "wall_mode": "4x3 Live Dailies Wall",
+        "wall": ""
+      },
+      "color": "#0d1b15",
+      "bgcolor": "#08120e"
     }
   ],
   "links": [],
   "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4,
   "definitions": {
     "subgraphs": [
       {
@@ -96,7 +171,7 @@
         },
         "revision": 0,
         "config": {},
-        "name": "LAMB 12-Tower Mixing Console (Level 2)",
+        "name": "EVOLUM Studio \u2014 Normal Node Schematic (Layer 2)",
         "inputNode": {
           "id": -10,
           "bounding": [
@@ -120,15 +195,1431 @@
         "widgets": [],
         "nodes": [
           {
-            "id": 3000,
-            "type": "LoadImage",
+            "id": 20000,
+            "type": "UNETLoader",
             "pos": [
-              124,
-              612
+              1000,
+              3000
             ],
             "size": [
-              380,
-              440
+              510,
+              110
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.8.2",
+              "Node name for S&R": "UNETLoader",
+              "models": [
+                {
+                  "name": "ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+                  "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/diffusion_models/ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+                  "directory": "diffusion_models"
+                }
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  2029
+                ]
+              }
+            ],
+            "widgets_values": [
+              "ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "ltx-2-19b-distilled_transformer_only_bf16.safetensors",
+              "weight_dtype": "default"
+            },
+            "color": "#243b55",
+            "bgcolor": "#142233"
+          },
+          {
+            "id": 20001,
+            "type": "CLIPTextEncode",
+            "pos": [
+              2150,
+              3980
+            ],
+            "size": [
+              490,
+              180
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.3.56",
+              "Node name for S&R": "CLIPTextEncode",
+              "enableTabs": false,
+              "hasSecondTab": false,
+              "secondTabOffset": 80,
+              "secondTabText": "Send Back",
+              "secondTabWidth": 65,
+              "tabWidth": 65,
+              "tabXOffset": 10
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2233
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  2238
+                ]
+              }
+            ],
+            "title": "Negative Prompt",
+            "widgets_values": [
+              "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+            ],
+            "widgets_values_named": {
+              "text": "still image with no motion, subtitles, text, scene change, exaggerated jaw movement, shouting, distorted mouth, blurry, morphing"
+            },
+            "color": "#5c2323",
+            "bgcolor": "#331313"
+          },
+          {
+            "id": 20002,
+            "type": "LTXVChunkFeedForward",
+            "pos": [
+              2150,
+              3000
+            ],
+            "size": [
+              370,
+              140
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfyui-kjnodes",
+              "ver": "0ea5ece1793263d9fb0ad97bb067f96b83a9dea3",
+              "Node name for S&R": "LTXVChunkFeedForward"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 2029
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  2030
+                ]
+              }
+            ],
+            "widgets_values": [
+              5,
+              4096
+            ],
+            "widgets_values_named": {
+              "chunks": 5,
+              "dim_threshold": 4096
+            },
+            "color": "#4a2c6b",
+            "bgcolor": "#28173b"
+          },
+          {
+            "id": 20003,
+            "type": "LTXVConditioning",
+            "pos": [
+              3550,
+              3760
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.3.56",
+              "Node name for S&R": "LTXVConditioning",
+              "enableTabs": false,
+              "hasSecondTab": false,
+              "secondTabOffset": 80,
+              "secondTabText": "Send Back",
+              "secondTabWidth": 65,
+              "tabWidth": 65,
+              "tabXOffset": 10
+            },
+            "inputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 2237
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 2238
+              },
+              {
+                "localized_name": "frame_rate",
+                "name": "frame_rate",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "frame_rate"
+                },
+                "link": 2637
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  2509
+                ]
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  2510
+                ]
+              }
+            ],
+            "widgets_values": [
+              24
+            ],
+            "widgets_values_named": {
+              "frame_rate": 24
+            },
+            "color": "#6b541f",
+            "bgcolor": "#382c10"
+          },
+          {
+            "id": 20004,
+            "type": "EmptyLTXVLatentVideo",
+            "pos": [
+              2150,
+              4620
+            ],
+            "size": [
+              300,
+              210
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.8.0",
+              "Node name for S&R": "EmptyLTXVLatentVideo"
+            },
+            "inputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 2101
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 2102
+              },
+              {
+                "localized_name": "length",
+                "name": "length",
+                "type": "INT",
+                "widget": {
+                  "name": "length"
+                },
+                "link": 70013
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  2272
+                ]
+              }
+            ],
+            "widgets_values": [
+              704,
+              704,
+              217,
+              1
+            ],
+            "widgets_values_named": {
+              "width": 704,
+              "height": 704,
+              "length": 217,
+              "batch_size": 1
+            },
+            "color": "#1d5c5c",
+            "bgcolor": "#0f3333"
+          },
+          {
+            "id": 20005,
+            "type": "LTX2SamplingPreviewOverride",
+            "pos": [
+              3550,
+              3000
+            ],
+            "size": [
+              340,
+              160
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfyui-kjnodes",
+              "ver": "0ea5ece1793263d9fb0ad97bb067f96b83a9dea3",
+              "Node name for S&R": "LTX2SamplingPreviewOverride"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 2030
+              },
+              {
+                "localized_name": "latent_upscale_model",
+                "name": "latent_upscale_model",
+                "shape": 7,
+                "type": "LATENT_UPSCALE_MODEL",
+                "link": null
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  2522
+                ]
+              }
+            ],
+            "widgets_values": [
+              8
+            ],
+            "widgets_values_named": {
+              "preview_rate": 8
+            },
+            "color": "#4a2c6b",
+            "bgcolor": "#28173b"
+          },
+          {
+            "id": 20006,
+            "type": "DualCLIPLoader",
+            "pos": [
+              1000,
+              3770
+            ],
+            "size": [
+              510,
+              180
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.8.2",
+              "Node name for S&R": "DualCLIPLoader",
+              "models": [
+                {
+                  "name": "gemma_3_12B_it_fp8_scaled.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp8_scaled.safetensors",
+                  "directory": "text_encoders"
+                },
+                {
+                  "name": "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+                  "url": "https://huggingface.co/Kijai/LTXV2_comfy/resolve/main/text_encoders/ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+                  "directory": "text_encoders"
+                }
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  2232,
+                  2233
+                ]
+              }
+            ],
+            "widgets_values": [
+              "gemma_3_12B_it_fp8_scaled.safetensors",
+              "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+              "ltxv",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name1": "gemma_3_12B_it_fp8_scaled.safetensors",
+              "clip_name2": "ltx-2-19b-embeddings_connector_distill_bf16.safetensors",
+              "type": "ltxv",
+              "device": "default"
+            },
+            "color": "#243b55",
+            "bgcolor": "#142233"
+          },
+          {
+            "id": 20007,
+            "type": "VAELoaderKJ",
+            "pos": [
+              1000,
+              3490
+            ],
+            "size": [
+              510,
+              180
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfyui-kjnodes",
+              "ver": "487c7d86a0230aae3d8c0a37d517159b73834f85",
+              "Node name for S&R": "VAELoaderKJ"
+            },
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  2371
+                ]
+              }
+            ],
+            "widgets_values": [
+              "LTX2_audio_vae_bf16.safetensors",
+              "main_device",
+              "bf16"
+            ],
+            "widgets_values_named": {
+              "vae_name": "LTX2_audio_vae_bf16.safetensors",
+              "device": "main_device",
+              "weight_dtype": "bf16"
+            },
+            "color": "#243b55",
+            "bgcolor": "#142233"
+          },
+          {
+            "id": 20008,
+            "type": "LTXVImgToVideoInplace",
+            "pos": [
+              3550,
+              4460
+            ],
+            "size": [
+              320,
+              230
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.48.0",
+              "Node name for S&R": "LTXVImgToVideoInplace"
+            },
+            "inputs": [
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 2588
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 2078
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 2272
+              },
+              {
+                "localized_name": "strength",
+                "name": "strength",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "strength"
+                },
+                "link": 70006
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  2511
+                ]
+              }
+            ],
+            "title": "Img2Vid Inplace (Core)",
+            "widgets_values": [
+              0.85,
+              false
+            ],
+            "widgets_values_named": {
+              "strength": 0.85,
+              "bypass": false
+            },
+            "color": "#1d5c5c",
+            "bgcolor": "#0f3333"
+          },
+          {
+            "id": 20009,
+            "type": "VAELoaderKJ",
+            "pos": [
+              1000,
+              3210
+            ],
+            "size": [
+              510,
+              180
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfyui-kjnodes",
+              "ver": "47ca2b2c26358615974162059061e9dc78be6715",
+              "Node name for S&R": "VAELoaderKJ"
+            },
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  2353,
+                  2588
+                ]
+              }
+            ],
+            "widgets_values": [
+              "LTX2_video_vae_bf16.safetensors",
+              "main_device",
+              "bf16"
+            ],
+            "widgets_values_named": {
+              "vae_name": "LTX2_video_vae_bf16.safetensors",
+              "device": "main_device",
+              "weight_dtype": "bf16"
+            },
+            "color": "#243b55",
+            "bgcolor": "#142233"
+          },
+          {
+            "id": 20010,
+            "type": "Reroute",
+            "pos": [
+              4500,
+              5400
+            ],
+            "size": [
+              75,
+              26
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 2,
+            "properties": {
+              "showOutputText": false,
+              "horizontal": false
+            },
+            "inputs": [
+              {
+                "name": "",
+                "type": "*",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 70012
+              }
+            ],
+            "outputs": [
+              {
+                "name": "",
+                "type": "FLOAT",
+                "links": [
+                  2584
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20011,
+            "type": "Reroute",
+            "pos": [
+              4500,
+              3500
+            ],
+            "size": [
+              75,
+              26
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 2,
+            "properties": {
+              "showOutputText": false,
+              "horizontal": false
+            },
+            "inputs": [
+              {
+                "name": "",
+                "type": "*",
+                "link": 2353
+              }
+            ],
+            "outputs": [
+              {
+                "name": "",
+                "type": "VAE",
+                "links": [
+                  2512
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20012,
+            "type": "Reroute",
+            "pos": [
+              4500,
+              3750
+            ],
+            "size": [
+              75,
+              26
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 2,
+            "properties": {
+              "showOutputText": false,
+              "horizontal": false
+            },
+            "inputs": [
+              {
+                "name": "",
+                "type": "*",
+                "link": 2371
+              }
+            ],
+            "outputs": [
+              {
+                "name": "",
+                "type": "VAE",
+                "links": [
+                  2514
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20013,
+            "type": "Reroute",
+            "pos": [
+              4500,
+              3250
+            ],
+            "size": [
+              75,
+              26
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 2,
+            "properties": {
+              "showOutputText": false,
+              "horizontal": false
+            },
+            "inputs": [
+              {
+                "name": "",
+                "type": "*",
+                "link": 2522
+              }
+            ],
+            "outputs": [
+              {
+                "name": "",
+                "type": "MODEL",
+                "links": [
+                  2521
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20014,
+            "type": "Reroute",
+            "pos": [
+              4500,
+              4900
+            ],
+            "size": [
+              75,
+              26
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 2,
+            "properties": {
+              "showOutputText": false,
+              "horizontal": false
+            },
+            "inputs": [
+              {
+                "name": "",
+                "type": "*",
+                "link": 2396
+              }
+            ],
+            "outputs": [
+              {
+                "name": "",
+                "type": "AUDIO",
+                "links": [
+                  2583
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20015,
+            "type": "CreateVideo",
+            "pos": [
+              9100,
+              4720
+            ],
+            "size": [
+              320,
+              190
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.46.0",
+              "Node name for S&R": "CreateVideo"
+            },
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 2662
+              },
+              {
+                "localized_name": "fps",
+                "name": "fps",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "fps"
+                },
+                "link": 2639
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": 2601
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VIDEO",
+                "name": "VIDEO",
+                "type": "VIDEO",
+                "links": [
+                  2600
+                ]
+              }
+            ],
+            "widgets_values": [
+              24,
+              "auto",
+              "sRGB",
+              "auto",
+              "none"
+            ],
+            "widgets_values_named": {
+              "fps": 24,
+              "bit_depth": "auto",
+              "color_space": "sRGB",
+              "chroma_subsampling": "auto",
+              "codec": "none"
+            },
+            "color": "#3d6b47",
+            "bgcolor": "#1d3623"
+          },
+          {
+            "id": 20016,
+            "type": "CLIPTextEncode",
+            "pos": [
+              2150,
+              3540
+            ],
+            "size": [
+              490,
+              340
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.3.56",
+              "Node name for S&R": "CLIPTextEncode",
+              "enableTabs": false,
+              "hasSecondTab": false,
+              "secondTabOffset": 80,
+              "secondTabText": "Send Back",
+              "secondTabWidth": 65,
+              "tabWidth": 65,
+              "tabXOffset": 10
+            },
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 70003
+              },
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2232
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  2237
+                ]
+              }
+            ],
+            "widgets_values": [
+              "the man is singing passionately"
+            ],
+            "widgets_values_named": {
+              "text": "the man is singing passionately"
+            },
+            "color": "#234a2e",
+            "bgcolor": "#132919"
+          },
+          {
+            "id": 20017,
+            "type": "LTXVPreprocess",
+            "pos": [
+              2150,
+              4360
+            ],
+            "size": [
+              300,
+              120
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.8.2",
+              "Node name for S&R": "LTXVPreprocess"
+            },
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 2364
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output_image",
+                "name": "output_image",
+                "type": "IMAGE",
+                "links": [
+                  2078
+                ]
+              }
+            ],
+            "widgets_values": [
+              25
+            ],
+            "widgets_values_named": {
+              "img_compression": 25
+            },
+            "color": "#1d5c5c",
+            "bgcolor": "#0f3333"
+          },
+          {
+            "id": 20018,
+            "type": "ImageResizeKJv2",
+            "pos": [
+              1000,
+              4320
+            ],
+            "size": [
+              490,
+              420
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfyui-kjnodes",
+              "ver": "37bda1000e75e5649c224b0b4a8a6f57093ef925",
+              "Node name for S&R": "ImageResizeKJv2"
+            },
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 70001
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "shape": 7,
+                "type": "MASK",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  2364
+                ]
+              },
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  2101
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  2102
+                ]
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "links": []
+              }
+            ],
+            "widgets_values": [
+              832,
+              480,
+              "lanczos",
+              "crop",
+              "0, 0, 0",
+              "center",
+              2,
+              "cpu"
+            ],
+            "widgets_values_named": {
+              "width": 832,
+              "height": 480,
+              "upscale_method": "lanczos",
+              "keep_proportion": "crop",
+              "pad_color": "0, 0, 0",
+              "crop_position": "center",
+              "divisible_by": 2,
+              "device": "cpu"
+            },
+            "color": "#1d5c5c",
+            "bgcolor": "#0f3333"
+          },
+          {
+            "id": 20019,
+            "type": "AudioCrop",
+            "pos": [
+              1000,
+              5040
+            ],
+            "size": [
+              490,
+              160
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "audio-separation-nodes-comfyui",
+              "ver": "ac339561973f0c1e56db2f9d40f11b0fddda6763",
+              "Node name for S&R": "AudioCrop"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 70010
+              },
+              {
+                "localized_name": "end_time",
+                "name": "end_time",
+                "type": "STRING",
+                "widget": {
+                  "name": "end_time"
+                },
+                "link": 70011
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "links": [
+                  2178,
+                  2601
+                ]
+              }
+            ],
+            "widgets_values": [
+              "0:00",
+              "0:09"
+            ],
+            "widgets_values_named": {
+              "start_time": "0:00",
+              "end_time": "0:09"
+            },
+            "color": "#7a4420",
+            "bgcolor": "#3d2210"
+          },
+          {
+            "id": 20020,
+            "type": "AudioSeparation",
+            "pos": [
+              2150,
+              5040
+            ],
+            "size": [
+              460,
+              250
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "audio-separation-nodes-comfyui",
+              "ver": "ac339561973f0c1e56db2f9d40f11b0fddda6763",
+              "Node name for S&R": "AudioSeparation"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 2178
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "Bass",
+                "name": "Bass",
+                "type": "AUDIO",
+                "links": []
+              },
+              {
+                "localized_name": "Drums",
+                "name": "Drums",
+                "type": "AUDIO",
+                "links": []
+              },
+              {
+                "localized_name": "Other",
+                "name": "Other",
+                "type": "AUDIO",
+                "links": []
+              },
+              {
+                "localized_name": "Vocals",
+                "name": "Vocals",
+                "type": "AUDIO",
+                "links": [
+                  2396
+                ]
+              }
+            ],
+            "widgets_values": [
+              "linear",
+              10,
+              0.1
+            ],
+            "widgets_values_named": {
+              "chunk_fade_shape": "linear",
+              "chunk_length": 10,
+              "chunk_overlap": 0.1
+            },
+            "color": "#7a4420",
+            "bgcolor": "#3d2210"
+          },
+          {
+            "id": 20021,
+            "type": "PrimitiveFloat",
+            "pos": [
+              1000,
+              5360
+            ],
+            "size": [
+              490,
+              120
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.46.0",
+              "Node name for S&R": "PrimitiveFloat"
+            },
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 70014
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": [
+                  2637,
+                  2639
+                ]
+              }
+            ],
+            "title": "FPS",
+            "widgets_values": [
+              24
+            ],
+            "widgets_values_named": {
+              "value": 24
+            },
+            "color": "#5c4d1f",
+            "bgcolor": "#30280f"
+          },
+          {
+            "id": 20022,
+            "type": "4944b5c3-502f-45bd-ba28-f90941e8055f",
+            "pos": [
+              5200,
+              4250
+            ],
+            "size": [
+              320,
+              420
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 2,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.46.0",
+              "proxyWidgetErrorQuarantine": [
+                {
+                  "originalEntry": [
+                    "863",
+                    "control_after_generate"
+                  ],
+                  "reason": "missingSubgraphInput",
+                  "attemptedAtVersion": 1
+                }
+              ],
+              "previewExposures": []
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 2521
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 2509
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 2510
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 2511
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 2512
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 2583
+              },
+              {
+                "label": "Audio VAE",
+                "localized_name": "audio_vae",
+                "name": "audio_vae",
+                "type": "VAE",
+                "link": 2514
+              },
+              {
+                "name": "duration",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "duration"
+                },
+                "link": 2584
+              },
+              {
+                "name": "noise_seed",
+                "type": "INT",
+                "widget": {
+                  "name": "noise_seed"
+                },
+                "link": 70005
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  2662
+                ]
+              }
+            ],
+            "widgets_values": [
+              10,
+              44,
+              "lcm"
+            ],
+            "widgets_values_named": {
+              "duration": 10,
+              "noise_seed": 44,
+              "sampler_name": "lcm"
+            },
+            "color": "#1f5c3e",
+            "bgcolor": "#113322"
+          },
+          {
+            "id": 20023,
+            "type": "DirectorGateAutoDuration",
+            "pos": [
+              560,
+              4950
+            ],
+            "size": [
+              360,
+              420
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 2,
+            "properties": {
+              "aux_id": "madbradsmith/AppzFactory",
+              "ver": "1f09de92c0f309647cc1a641d0b8c2eeedb33a35",
+              "Node name for S&R": "DirectorGateAutoDuration"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 70002
+              },
+              {
+                "localized_name": "accept_settings",
+                "name": "accept_settings",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "accept_settings"
+                },
+                "link": 70004
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "links": [
+                  70010
+                ]
+              },
+              {
+                "localized_name": "end_time",
+                "name": "end_time",
+                "type": "STRING",
+                "links": [
+                  70011
+                ]
+              },
+              {
+                "localized_name": "duration_sec",
+                "name": "duration_sec",
+                "type": "FLOAT",
+                "links": [
+                  70012
+                ]
+              },
+              {
+                "localized_name": "frame_count",
+                "name": "frame_count",
+                "type": "INT",
+                "links": [
+                  70013
+                ]
+              },
+              {
+                "localized_name": "fps",
+                "name": "fps",
+                "type": "FLOAT",
+                "links": [
+                  70014
+                ]
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "links": []
+              },
+              {
+                "localized_name": "negative_prompt",
+                "name": "negative_prompt",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "title": "Director's Gate (Internal 24fps)",
+            "widgets_values": [
+              24,
+              "",
+              "",
+              true
+            ],
+            "widgets_values_named": {
+              "fps": 24,
+              "prompt": "",
+              "negative_prompt": "",
+              "accept_settings": true
+            },
+            "color": "#1f5c3e",
+            "bgcolor": "#113322",
+            "shape": 1
+          },
+          {
+            "id": 20024,
+            "type": "LoadImage",
+            "pos": [
+              4480,
+              350
+            ],
+            "size": [
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -145,7 +1636,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60000
+                  200041
                 ]
               },
               {
@@ -167,15 +1658,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3001,
+            "id": 20025,
             "type": "LoadAudio",
             "pos": [
-              124,
-              1142
+              4480,
+              660
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -191,7 +1682,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60001
+                  200042
                 ]
               }
             ],
@@ -208,15 +1699,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3002,
+            "id": 20026,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              50,
-              1431
+              4790,
+              350
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -251,12 +1742,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60000
+                "link": 200041
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60001
+                "link": 200042
               },
               {
                 "label": "prompt",
@@ -307,7 +1798,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60002
+                  200043
                 ]
               }
             ],
@@ -328,15 +1819,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3003,
+            "id": 20027,
             "type": "SaveVideo",
             "pos": [
-              925,
-              760
+              5140,
+              350
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -351,7 +1842,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60002
+                "link": 200043
               }
             ],
             "outputs": [
@@ -361,7 +1852,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 01 \u2014 LAMB_U1_T01",
+            "title": "DAILIES 01 \u2014 EVOLUM_U1_T01",
             "widgets_values": [
               "LAMB_U1_T01",
               "mp4",
@@ -380,15 +1871,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3004,
+            "id": 20028,
             "type": "LoadImage",
             "pos": [
-              124,
-              2312
+              5620,
+              350
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -405,7 +1896,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60003
+                  200044
                 ]
               },
               {
@@ -427,15 +1918,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3005,
+            "id": 20029,
             "type": "LoadAudio",
             "pos": [
-              124,
-              2842
+              5620,
+              660
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -451,7 +1942,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60004
+                  200045
                 ]
               }
             ],
@@ -468,15 +1959,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3006,
+            "id": 20030,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              50,
-              3131
+              5930,
+              350
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -511,12 +2002,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60003
+                "link": 200044
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60004
+                "link": 200045
               },
               {
                 "label": "prompt",
@@ -567,7 +2058,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60005
+                  200046
                 ]
               }
             ],
@@ -588,15 +2079,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3007,
+            "id": 20031,
             "type": "SaveVideo",
             "pos": [
-              925,
-              2460
+              6280,
+              350
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -611,7 +2102,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60005
+                "link": 200046
               }
             ],
             "outputs": [
@@ -621,7 +2112,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 02 \u2014 LAMB_U1_T02",
+            "title": "DAILIES 02 \u2014 EVOLUM_U1_T02",
             "widgets_values": [
               "LAMB_U1_T02",
               "mp4",
@@ -640,15 +2131,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3008,
+            "id": 20032,
             "type": "LoadImage",
             "pos": [
-              124,
-              4012
+              6760,
+              350
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -665,7 +2156,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60006
+                  200047
                 ]
               },
               {
@@ -687,15 +2178,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3009,
+            "id": 20033,
             "type": "LoadAudio",
             "pos": [
-              124,
-              4542
+              6760,
+              660
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -711,7 +2202,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60007
+                  200048
                 ]
               }
             ],
@@ -728,15 +2219,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3010,
+            "id": 20034,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              50,
-              4831
+              7070,
+              350
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -771,12 +2262,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60006
+                "link": 200047
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60007
+                "link": 200048
               },
               {
                 "label": "prompt",
@@ -827,7 +2318,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60008
+                  200049
                 ]
               }
             ],
@@ -848,15 +2339,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3011,
+            "id": 20035,
             "type": "SaveVideo",
             "pos": [
-              925,
-              4160
+              7420,
+              350
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -871,7 +2362,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60008
+                "link": 200049
               }
             ],
             "outputs": [
@@ -881,7 +2372,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 03 \u2014 LAMB_U1_T03",
+            "title": "DAILIES 03 \u2014 EVOLUM_U1_T03",
             "widgets_values": [
               "LAMB_U1_T03",
               "mp4",
@@ -900,15 +2391,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3012,
+            "id": 20036,
             "type": "LoadImage",
             "pos": [
-              1854,
-              612
+              7900,
+              350
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -925,7 +2416,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60009
+                  200050
                 ]
               },
               {
@@ -947,15 +2438,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3013,
+            "id": 20037,
             "type": "LoadAudio",
             "pos": [
-              1854,
-              1142
+              7900,
+              660
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -971,7 +2462,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60010
+                  200051
                 ]
               }
             ],
@@ -988,15 +2479,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3014,
+            "id": 20038,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              1780,
-              1431
+              8210,
+              350
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -1031,12 +2522,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60009
+                "link": 200050
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60010
+                "link": 200051
               },
               {
                 "label": "prompt",
@@ -1087,7 +2578,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60011
+                  200052
                 ]
               }
             ],
@@ -1108,15 +2599,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3015,
+            "id": 20039,
             "type": "SaveVideo",
             "pos": [
-              2655,
-              760
+              8560,
+              350
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -1131,7 +2622,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60011
+                "link": 200052
               }
             ],
             "outputs": [
@@ -1141,7 +2632,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 04 \u2014 LAMB_U1_T04",
+            "title": "DAILIES 04 \u2014 EVOLUM_U1_T04",
             "widgets_values": [
               "LAMB_U1_T04",
               "mp4",
@@ -1160,15 +2651,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3016,
+            "id": 20040,
             "type": "LoadImage",
             "pos": [
-              1854,
-              2312
+              4480,
+              1170
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -1185,7 +2676,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60012
+                  200053
                 ]
               },
               {
@@ -1207,15 +2698,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3017,
+            "id": 20041,
             "type": "LoadAudio",
             "pos": [
-              1854,
-              2842
+              4480,
+              1480
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -1231,7 +2722,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60013
+                  200054
                 ]
               }
             ],
@@ -1248,15 +2739,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3018,
+            "id": 20042,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              1780,
-              3131
+              4790,
+              1170
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -1291,12 +2782,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60012
+                "link": 200053
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60013
+                "link": 200054
               },
               {
                 "label": "prompt",
@@ -1347,7 +2838,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60014
+                  200055
                 ]
               }
             ],
@@ -1368,15 +2859,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3019,
+            "id": 20043,
             "type": "SaveVideo",
             "pos": [
-              2655,
-              2460
+              5140,
+              1170
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -1391,7 +2882,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60014
+                "link": 200055
               }
             ],
             "outputs": [
@@ -1401,7 +2892,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 05 \u2014 LAMB_U1_T05",
+            "title": "DAILIES 05 \u2014 EVOLUM_U1_T05",
             "widgets_values": [
               "LAMB_U1_T05",
               "mp4",
@@ -1420,15 +2911,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3020,
+            "id": 20044,
             "type": "LoadImage",
             "pos": [
-              1854,
-              4012
+              5620,
+              1170
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -1445,7 +2936,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60015
+                  200056
                 ]
               },
               {
@@ -1467,15 +2958,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3021,
+            "id": 20045,
             "type": "LoadAudio",
             "pos": [
-              1854,
-              4542
+              5620,
+              1480
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -1491,7 +2982,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60016
+                  200057
                 ]
               }
             ],
@@ -1508,15 +2999,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3022,
+            "id": 20046,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              1780,
-              4831
+              5930,
+              1170
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -1551,12 +3042,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60015
+                "link": 200056
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60016
+                "link": 200057
               },
               {
                 "label": "prompt",
@@ -1607,7 +3098,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60017
+                  200058
                 ]
               }
             ],
@@ -1628,15 +3119,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3023,
+            "id": 20047,
             "type": "SaveVideo",
             "pos": [
-              2655,
-              4160
+              6280,
+              1170
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -1651,7 +3142,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60017
+                "link": 200058
               }
             ],
             "outputs": [
@@ -1661,7 +3152,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 06 \u2014 LAMB_U1_T06",
+            "title": "DAILIES 06 \u2014 EVOLUM_U1_T06",
             "widgets_values": [
               "LAMB_U1_T06",
               "mp4",
@@ -1680,15 +3171,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3024,
+            "id": 20048,
             "type": "LoadImage",
             "pos": [
-              3584,
-              612
+              6760,
+              1170
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -1705,7 +3196,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60018
+                  200059
                 ]
               },
               {
@@ -1727,15 +3218,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3025,
+            "id": 20049,
             "type": "LoadAudio",
             "pos": [
-              3584,
-              1142
+              6760,
+              1480
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -1751,7 +3242,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60019
+                  200060
                 ]
               }
             ],
@@ -1768,15 +3259,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3026,
+            "id": 20050,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              3510,
-              1431
+              7070,
+              1170
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -1811,12 +3302,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60018
+                "link": 200059
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60019
+                "link": 200060
               },
               {
                 "label": "prompt",
@@ -1867,7 +3358,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60020
+                  200061
                 ]
               }
             ],
@@ -1888,15 +3379,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3027,
+            "id": 20051,
             "type": "SaveVideo",
             "pos": [
-              4385,
-              760
+              7420,
+              1170
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -1911,7 +3402,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60020
+                "link": 200061
               }
             ],
             "outputs": [
@@ -1921,7 +3412,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 07 \u2014 LAMB_U1_T07",
+            "title": "DAILIES 07 \u2014 EVOLUM_U1_T07",
             "widgets_values": [
               "LAMB_U1_T07",
               "mp4",
@@ -1940,15 +3431,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3028,
+            "id": 20052,
             "type": "LoadImage",
             "pos": [
-              3584,
-              2312
+              7900,
+              1170
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -1965,7 +3456,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60021
+                  200062
                 ]
               },
               {
@@ -1987,15 +3478,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3029,
+            "id": 20053,
             "type": "LoadAudio",
             "pos": [
-              3584,
-              2842
+              7900,
+              1480
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -2011,7 +3502,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60022
+                  200063
                 ]
               }
             ],
@@ -2028,15 +3519,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3030,
+            "id": 20054,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              3510,
-              3131
+              8210,
+              1170
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -2071,12 +3562,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60021
+                "link": 200062
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60022
+                "link": 200063
               },
               {
                 "label": "prompt",
@@ -2127,7 +3618,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60023
+                  200064
                 ]
               }
             ],
@@ -2148,15 +3639,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3031,
+            "id": 20055,
             "type": "SaveVideo",
             "pos": [
-              4385,
-              2460
+              8560,
+              1170
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -2171,7 +3662,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60023
+                "link": 200064
               }
             ],
             "outputs": [
@@ -2181,7 +3672,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 08 \u2014 LAMB_U1_T08",
+            "title": "DAILIES 08 \u2014 EVOLUM_U1_T08",
             "widgets_values": [
               "LAMB_U1_T08",
               "mp4",
@@ -2200,15 +3691,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3032,
+            "id": 20056,
             "type": "LoadImage",
             "pos": [
-              3584,
-              4012
+              4480,
+              1990
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -2225,7 +3716,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60024
+                  200065
                 ]
               },
               {
@@ -2247,15 +3738,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3033,
+            "id": 20057,
             "type": "LoadAudio",
             "pos": [
-              3584,
-              4542
+              4480,
+              2300
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -2271,7 +3762,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60025
+                  200066
                 ]
               }
             ],
@@ -2288,15 +3779,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3034,
+            "id": 20058,
             "type": "3458504c-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              3510,
-              4831
+              4790,
+              1990
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -2331,12 +3822,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60024
+                "link": 200065
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60025
+                "link": 200066
               },
               {
                 "label": "prompt",
@@ -2387,7 +3878,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60026
+                  200067
                 ]
               }
             ],
@@ -2408,15 +3899,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3035,
+            "id": 20059,
             "type": "SaveVideo",
             "pos": [
-              4385,
-              4160
+              5140,
+              1990
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -2431,7 +3922,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60026
+                "link": 200067
               }
             ],
             "outputs": [
@@ -2441,7 +3932,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 09 \u2014 LAMB_U1_T09",
+            "title": "DAILIES 09 \u2014 EVOLUM_U1_T09",
             "widgets_values": [
               "LAMB_U1_T09",
               "mp4",
@@ -2460,15 +3951,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3036,
+            "id": 20060,
             "type": "LoadImage",
             "pos": [
-              5314,
-              612
+              5620,
+              1990
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -2485,7 +3976,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60027
+                  200068
                 ]
               },
               {
@@ -2507,15 +3998,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3037,
+            "id": 20061,
             "type": "LoadAudio",
             "pos": [
-              5314,
-              1142
+              5620,
+              2300
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -2531,7 +4022,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60028
+                  200069
                 ]
               }
             ],
@@ -2548,15 +4039,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3038,
+            "id": 20062,
             "type": "b2011504-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              5240,
-              1431
+              5930,
+              1990
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -2591,12 +4082,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60027
+                "link": 200068
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60028
+                "link": 200069
               },
               {
                 "label": "prompt",
@@ -2647,7 +4138,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60029
+                  200070
                 ]
               }
             ],
@@ -2668,15 +4159,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3039,
+            "id": 20063,
             "type": "SaveVideo",
             "pos": [
-              6115,
-              760
+              6280,
+              1990
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -2691,7 +4182,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60029
+                "link": 200070
               }
             ],
             "outputs": [
@@ -2701,7 +4192,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 10 \u2014 LAMB_U2_BROLL_T10",
+            "title": "DAILIES 10 \u2014 EVOLUM_U2_T10",
             "widgets_values": [
               "LAMB_U2_BROLL_T10",
               "mp4",
@@ -2720,15 +4211,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3040,
+            "id": 20064,
             "type": "LoadImage",
             "pos": [
-              5314,
-              2312
+              6760,
+              1990
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -2745,7 +4236,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60030
+                  200071
                 ]
               },
               {
@@ -2767,15 +4258,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3041,
+            "id": 20065,
             "type": "LoadAudio",
             "pos": [
-              5314,
-              2842
+              6760,
+              2300
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -2791,7 +4282,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60031
+                  200072
                 ]
               }
             ],
@@ -2808,15 +4299,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3042,
+            "id": 20066,
             "type": "b2011504-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              5240,
-              3131
+              7070,
+              1990
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -2851,12 +4342,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60030
+                "link": 200071
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60031
+                "link": 200072
               },
               {
                 "label": "prompt",
@@ -2907,7 +4398,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60032
+                  200073
                 ]
               }
             ],
@@ -2928,15 +4419,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3043,
+            "id": 20067,
             "type": "SaveVideo",
             "pos": [
-              6115,
-              2460
+              7420,
+              1990
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -2951,7 +4442,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60032
+                "link": 200073
               }
             ],
             "outputs": [
@@ -2961,7 +4452,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 11 \u2014 LAMB_U2_BROLL_T11",
+            "title": "DAILIES 11 \u2014 EVOLUM_U2_T11",
             "widgets_values": [
               "LAMB_U2_BROLL_T11",
               "mp4",
@@ -2980,15 +4471,15 @@
             "bgcolor": "#1d3623"
           },
           {
-            "id": 3044,
+            "id": 20068,
             "type": "LoadImage",
             "pos": [
-              5314,
-              4012
+              7900,
+              1990
             ],
             "size": [
-              380,
-              440
+              280,
+              280
             ],
             "flags": {},
             "order": 0,
@@ -3005,7 +4496,7 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  60033
+                  200074
                 ]
               },
               {
@@ -3027,15 +4518,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3045,
+            "id": 20069,
             "type": "LoadAudio",
             "pos": [
-              5314,
-              4542
+              7900,
+              2300
             ],
             "size": [
-              380,
-              220
+              280,
+              140
             ],
             "flags": {},
             "order": 1,
@@ -3051,7 +4542,7 @@
                 "name": "AUDIO",
                 "type": "AUDIO",
                 "links": [
-                  60034
+                  200075
                 ]
               }
             ],
@@ -3068,15 +4559,15 @@
             "bgcolor": "#3d2210"
           },
           {
-            "id": 3046,
+            "id": 20070,
             "type": "b2011504-2bd1-4267-8722-6f2478115b99",
             "pos": [
-              5240,
-              4831
+              8210,
+              1990
             ],
             "size": [
-              528,
-              368
+              320,
+              420
             ],
             "flags": {},
             "order": 2,
@@ -3111,12 +4602,12 @@
               {
                 "name": "image",
                 "type": "IMAGE",
-                "link": 60033
+                "link": 200074
               },
               {
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 60034
+                "link": 200075
               },
               {
                 "label": "prompt",
@@ -3167,7 +4658,7 @@
                 "name": "VIDEO_1",
                 "type": "VIDEO",
                 "links": [
-                  60035
+                  200076
                 ]
               }
             ],
@@ -3188,15 +4679,15 @@
             "bgcolor": "#113322"
           },
           {
-            "id": 3047,
+            "id": 20071,
             "type": "SaveVideo",
             "pos": [
-              6115,
-              4160
+              8560,
+              1990
             ],
             "size": [
-              470,
-              460
+              300,
+              420
             ],
             "flags": {
               "collapsed": false
@@ -3211,7 +4702,7 @@
               {
                 "name": "video",
                 "type": "VIDEO",
-                "link": 60035
+                "link": 200076
               }
             ],
             "outputs": [
@@ -3221,7 +4712,7 @@
                 "links": null
               }
             ],
-            "title": "DAILIES 12 \u2014 LAMB_U2_BROLL_T12",
+            "title": "DAILIES 12 \u2014 EVOLUM_U2_T12",
             "widgets_values": [
               "LAMB_U2_BROLL_T12",
               "mp4",
@@ -3242,4248 +4733,750 @@
         ],
         "groups": [
           {
-            "id": 19,
-            "title": "",
-            "bounding": [
-              2754.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 20,
-            "title": "",
-            "bounding": [
-              2754.0,
-              -326,
-              193,
-              46
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 21,
-            "title": "",
-            "bounding": [
-              3033.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 22,
-            "title": "",
-            "bounding": [
-              3194.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 23,
-            "title": "",
-            "bounding": [
-              3033.0,
-              -510,
-              212,
-              46
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 24,
-            "title": "",
-            "bounding": [
-              3033.0,
-              -409,
-              212,
-              41
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 25,
-            "title": "",
-            "bounding": [
-              3331.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 26,
-            "title": "",
-            "bounding": [
-              3538.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 27,
-            "title": "",
-            "bounding": [
-              3381.0,
-              -478,
-              51,
-              55
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 28,
-            "title": "",
-            "bounding": [
-              3432.0,
-              -436,
-              55,
-              60
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 29,
-            "title": "",
-            "bounding": [
-              3487.0,
-              -478,
-              51,
-              55
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 30,
-            "title": "",
-            "bounding": [
-              3674.0,
-              -510,
-              51,
-              230
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 31,
-            "title": "",
-            "bounding": [
-              3674.0,
-              -510,
-              189,
-              44
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 32,
-            "title": "",
-            "bounding": [
-              3674.0,
-              -416,
-              189,
-              41
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 33,
-            "title": "",
-            "bounding": [
-              3674.0,
-              -324,
-              198,
-              44
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 34,
-            "title": "",
-            "bounding": [
-              3831.0,
-              -478,
-              51,
-              69
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 35,
-            "title": "",
-            "bounding": [
-              3835.0,
-              -384,
-              51,
-              69
-            ],
-            "color": "#e2ad52",
-            "flags": {}
-          },
-          {
-            "id": 36,
-            "title": "",
-            "bounding": [
-              2715.0,
-              -240,
-              1210,
-              56
-            ],
-            "color": "#c9963e",
-            "flags": {}
-          },
-          {
-            "id": 10000,
-            "title": "",
-            "bounding": [
-              298,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10001,
-            "title": "",
-            "bounding": [
-              276,
-              101,
-              22,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10002,
-            "title": "",
-            "bounding": [
-              272,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10003,
-            "title": "",
-            "bounding": [
-              375,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10004,
-            "title": "",
-            "bounding": [
-              375,
-              90,
-              22,
-              62
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10005,
-            "title": "",
-            "bounding": [
-              375,
-              135,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10006,
-            "title": "",
-            "bounding": [
-              441,
-              136,
-              22,
-              64
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10007,
-            "title": "",
-            "bounding": [
-              375,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10008,
-            "title": "",
-            "bounding": [
-              485,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10009,
-            "title": "",
-            "bounding": [
-              518,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10010,
-            "title": "",
-            "bounding": [
-              626,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10011,
-            "title": "",
-            "bounding": [
-              692,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10012,
-            "title": "",
-            "bounding": [
-              626,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10013,
-            "title": "",
-            "bounding": [
-              736,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10014,
-            "title": "",
-            "bounding": [
-              802,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10015,
-            "title": "",
-            "bounding": [
-              756,
-              105,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10016,
-            "title": "",
-            "bounding": [
-              771,
-              130,
-              20,
-              31
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10017,
-            "title": "",
-            "bounding": [
-              784,
-              156,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10018,
-            "title": "",
-            "bounding": [
-              853,
-              90,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10019,
-            "title": "",
-            "bounding": [
-              879,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10020,
-            "title": "",
-            "bounding": [
-              853,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10021,
-            "title": "",
-            "bounding": [
-              956,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10022,
-            "title": "",
-            "bounding": [
-              989,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10023,
-            "title": "",
-            "bounding": [
-              1097,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10024,
-            "title": "",
-            "bounding": [
-              1097,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10025,
-            "title": "",
-            "bounding": [
-              1163,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10026,
-            "title": "",
-            "bounding": [
-              1097,
-              138,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10027,
-            "title": "",
-            "bounding": [
-              220,
-              218,
-              1010,
-              24
-            ],
-            "color": "#3f789e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10028,
-            "title": "",
-            "bounding": [
-              5.684341886080802e-14,
-              332,
-              620,
-              125
-            ],
-            "color": "#2a6f4e",
-            "flags": {}
-          },
-          {
-            "id": 10029,
-            "title": "",
-            "bounding": [
-              168,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10030,
-            "title": "",
-            "bounding": [
-              168,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10031,
-            "title": "",
-            "bounding": [
-              168,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10032,
-            "title": "",
-            "bounding": [
-              215,
-              389,
-              15,
-              38
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10033,
-            "title": "",
-            "bounding": [
-              196,
-              389,
-              34,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10034,
-            "title": "",
-            "bounding": [
-              244,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10035,
-            "title": "",
-            "bounding": [
-              291,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10036,
-            "title": "",
-            "bounding": [
-              244,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10037,
-            "title": "",
-            "bounding": [
-              244,
-              389,
-              62,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10038,
-            "title": "",
-            "bounding": [
-              320,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10039,
-            "title": "",
-            "bounding": [
-              343,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10040,
-            "title": "",
-            "bounding": [
-              396,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10041,
-            "title": "",
-            "bounding": [
-              396,
-              359,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10042,
-            "title": "",
-            "bounding": [
-              396,
-              387,
-              47,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10043,
-            "title": "",
-            "bounding": [
-              396,
-              414,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10044,
-            "title": "",
-            "bounding": [
-              870.0000000000005,
-              332,
-              580,
-              125
-            ],
-            "color": "#5c8a66",
-            "flags": {}
-          },
-          {
-            "id": 10045,
-            "title": "",
-            "bounding": [
-              940.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10046,
-            "title": "",
-            "bounding": [
-              987.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10047,
-            "title": "",
-            "bounding": [
-              940.0000000000005,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10048,
-            "title": "",
-            "bounding": [
-              940.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10049,
-            "title": "",
-            "bounding": [
-              1016.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10050,
-            "title": "",
-            "bounding": [
-              1063.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10051,
-            "title": "",
-            "bounding": [
-              1016.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10052,
-            "title": "",
-            "bounding": [
-              1092.0000000000005,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10053,
-            "title": "",
-            "bounding": [
-              1116.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10054,
-            "title": "",
-            "bounding": [
-              1168.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10055,
-            "title": "",
-            "bounding": [
-              1168.0000000000005,
-              359,
-              59,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10056,
-            "title": "",
-            "bounding": [
-              1168.0000000000005,
-              389,
-              59,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10057,
-            "title": "",
-            "bounding": [
-              1213.0000000000005,
-              359,
-              15,
-              42
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10058,
-            "title": "",
-            "bounding": [
-              1242.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10059,
-            "title": "",
-            "bounding": [
-              1289.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10060,
-            "title": "",
-            "bounding": [
-              1242.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10061,
-            "title": "",
-            "bounding": [
-              1318.0000000000005,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10062,
-            "title": "",
-            "bounding": [
-              1341.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10063,
-            "title": "T01 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              0,
-              520,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10064,
-            "title": "T01 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              870,
-              520,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10065,
-            "title": "T02 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              0,
-              2220,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10066,
-            "title": "T02 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              870,
-              2220,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10067,
-            "title": "T03 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              0,
-              3920,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10068,
-            "title": "T03 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              870,
-              3920,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10069,
-            "title": "",
-            "bounding": [
-              2028,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10070,
-            "title": "",
-            "bounding": [
-              2006,
-              101,
-              22,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10071,
-            "title": "",
-            "bounding": [
-              2002,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10072,
-            "title": "",
-            "bounding": [
-              2105,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10073,
-            "title": "",
-            "bounding": [
-              2105,
-              90,
-              22,
-              62
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10074,
-            "title": "",
-            "bounding": [
-              2105,
-              135,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10075,
-            "title": "",
-            "bounding": [
-              2171,
-              136,
-              22,
-              64
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10076,
-            "title": "",
-            "bounding": [
-              2105,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10077,
-            "title": "",
-            "bounding": [
-              2215,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10078,
-            "title": "",
-            "bounding": [
-              2248,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10079,
-            "title": "",
-            "bounding": [
-              2356,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10080,
-            "title": "",
-            "bounding": [
-              2422,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10081,
-            "title": "",
-            "bounding": [
-              2356,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10082,
-            "title": "",
-            "bounding": [
-              2466,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10083,
-            "title": "",
-            "bounding": [
-              2532,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10084,
-            "title": "",
-            "bounding": [
-              2486,
-              105,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10085,
-            "title": "",
-            "bounding": [
-              2501,
-              130,
-              20,
-              31
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10086,
-            "title": "",
-            "bounding": [
-              2514,
-              156,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10087,
-            "title": "",
-            "bounding": [
-              2583,
-              90,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10088,
-            "title": "",
-            "bounding": [
-              2609,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10089,
-            "title": "",
-            "bounding": [
-              2583,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10090,
-            "title": "",
-            "bounding": [
-              2686,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10091,
-            "title": "",
-            "bounding": [
-              2719,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10092,
-            "title": "",
-            "bounding": [
-              2827,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10093,
-            "title": "",
-            "bounding": [
-              2827,
-              90,
-              79,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10094,
-            "title": "",
-            "bounding": [
-              2827,
-              135,
-              79,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10095,
-            "title": "",
-            "bounding": [
-              2827,
-              180,
-              81,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10096,
-            "title": "",
-            "bounding": [
-              2891,
-              103,
-              22,
-              35
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10097,
-            "title": "",
-            "bounding": [
-              2893,
-              149,
-              22,
-              35
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10098,
-            "title": "",
-            "bounding": [
-              1950,
-              218,
-              1010,
-              24
-            ],
-            "color": "#3f789e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10099,
-            "title": "",
-            "bounding": [
-              1730.0,
-              332,
-              620,
-              125
-            ],
-            "color": "#2a6f4e",
-            "flags": {}
-          },
-          {
-            "id": 10100,
-            "title": "",
-            "bounding": [
-              1898,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10101,
-            "title": "",
-            "bounding": [
-              1898,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10102,
-            "title": "",
-            "bounding": [
-              1898,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10103,
-            "title": "",
-            "bounding": [
-              1945,
-              389,
-              15,
-              38
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10104,
-            "title": "",
-            "bounding": [
-              1926,
-              389,
-              34,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10105,
-            "title": "",
-            "bounding": [
-              1974,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10106,
-            "title": "",
-            "bounding": [
-              2021,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10107,
-            "title": "",
-            "bounding": [
-              1974,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10108,
-            "title": "",
-            "bounding": [
-              1974,
-              389,
-              62,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10109,
-            "title": "",
-            "bounding": [
-              2050,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10110,
-            "title": "",
-            "bounding": [
-              2073,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10111,
-            "title": "",
-            "bounding": [
-              2126,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10112,
-            "title": "",
-            "bounding": [
-              2126,
-              359,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10113,
-            "title": "",
-            "bounding": [
-              2126,
-              387,
-              47,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10114,
-            "title": "",
-            "bounding": [
-              2126,
-              414,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10115,
-            "title": "",
-            "bounding": [
-              2600.0000000000005,
-              332,
-              580,
-              125
-            ],
-            "color": "#5c8a66",
-            "flags": {}
-          },
-          {
-            "id": 10116,
-            "title": "",
-            "bounding": [
-              2670.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10117,
-            "title": "",
-            "bounding": [
-              2717.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10118,
-            "title": "",
-            "bounding": [
-              2670.0000000000005,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10119,
-            "title": "",
-            "bounding": [
-              2670.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10120,
-            "title": "",
-            "bounding": [
-              2746.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10121,
-            "title": "",
-            "bounding": [
-              2793.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10122,
-            "title": "",
-            "bounding": [
-              2746.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10123,
-            "title": "",
-            "bounding": [
-              2822.0000000000005,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10124,
-            "title": "",
-            "bounding": [
-              2846.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10125,
-            "title": "",
-            "bounding": [
-              2898.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10126,
-            "title": "",
-            "bounding": [
-              2898.0000000000005,
-              359,
-              59,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10127,
-            "title": "",
-            "bounding": [
-              2898.0000000000005,
-              389,
-              59,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10128,
-            "title": "",
-            "bounding": [
-              2943.0000000000005,
-              359,
-              15,
-              42
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10129,
-            "title": "",
-            "bounding": [
-              2972.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10130,
-            "title": "",
-            "bounding": [
-              3019.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10131,
-            "title": "",
-            "bounding": [
-              2972.0000000000005,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10132,
-            "title": "",
-            "bounding": [
-              3048.0000000000005,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10133,
-            "title": "",
-            "bounding": [
-              3071.0000000000005,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10134,
-            "title": "T04 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              1730,
-              520,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10135,
-            "title": "T04 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              2600,
-              520,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10136,
-            "title": "T05 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              1730,
-              2220,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10137,
-            "title": "T05 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              2600,
-              2220,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10138,
-            "title": "T06 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              1730,
-              3920,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10139,
-            "title": "T06 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              2600,
-              3920,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10140,
-            "title": "",
-            "bounding": [
-              3758,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10141,
-            "title": "",
-            "bounding": [
-              3736,
-              101,
-              22,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10142,
-            "title": "",
-            "bounding": [
-              3732,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10143,
-            "title": "",
-            "bounding": [
-              3835,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10144,
-            "title": "",
-            "bounding": [
-              3835,
-              90,
-              22,
-              62
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10145,
-            "title": "",
-            "bounding": [
-              3835,
-              135,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10146,
-            "title": "",
-            "bounding": [
-              3901,
-              136,
-              22,
-              64
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10147,
-            "title": "",
-            "bounding": [
-              3835,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10148,
-            "title": "",
-            "bounding": [
-              3945,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10149,
-            "title": "",
-            "bounding": [
-              3978,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10150,
-            "title": "",
-            "bounding": [
-              4086,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10151,
-            "title": "",
-            "bounding": [
-              4152,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10152,
-            "title": "",
-            "bounding": [
-              4086,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10153,
-            "title": "",
-            "bounding": [
-              4196,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10154,
-            "title": "",
-            "bounding": [
-              4262,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10155,
-            "title": "",
-            "bounding": [
-              4216,
-              105,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10156,
-            "title": "",
-            "bounding": [
-              4231,
-              130,
-              20,
-              31
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10157,
-            "title": "",
-            "bounding": [
-              4244,
-              156,
-              20,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10158,
-            "title": "",
-            "bounding": [
-              4313,
-              90,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10159,
-            "title": "",
-            "bounding": [
-              4339,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10160,
-            "title": "",
-            "bounding": [
-              4313,
-              180,
-              75,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10161,
-            "title": "",
-            "bounding": [
-              4416,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10162,
-            "title": "",
-            "bounding": [
-              4449,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10163,
-            "title": "",
-            "bounding": [
-              4557,
-              90,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10164,
-            "title": "",
-            "bounding": [
-              4557,
-              90,
-              22,
-              110
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10165,
-            "title": "",
-            "bounding": [
-              4557,
-              180,
-              88,
-              20
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10166,
-            "title": "",
-            "bounding": [
-              3680,
-              218,
-              1010,
-              24
-            ],
-            "color": "#3f789e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10167,
-            "title": "",
-            "bounding": [
-              3460.0,
-              332,
-              620,
-              125
-            ],
-            "color": "#2a6f4e",
-            "flags": {}
-          },
-          {
-            "id": 10168,
-            "title": "",
-            "bounding": [
-              3628,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10169,
-            "title": "",
-            "bounding": [
-              3628,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10170,
-            "title": "",
-            "bounding": [
-              3628,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10171,
-            "title": "",
-            "bounding": [
-              3675,
-              389,
-              15,
-              38
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10172,
-            "title": "",
-            "bounding": [
-              3656,
-              389,
-              34,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10173,
-            "title": "",
-            "bounding": [
-              3704,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10174,
-            "title": "",
-            "bounding": [
-              3751,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10175,
-            "title": "",
-            "bounding": [
-              3704,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10176,
-            "title": "",
-            "bounding": [
-              3704,
-              389,
-              62,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10177,
-            "title": "",
-            "bounding": [
-              3780,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10178,
-            "title": "",
-            "bounding": [
-              3803,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10179,
-            "title": "",
-            "bounding": [
-              3856,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10180,
-            "title": "",
-            "bounding": [
-              3856,
-              359,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10181,
-            "title": "",
-            "bounding": [
-              3856,
-              387,
-              47,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10182,
-            "title": "",
-            "bounding": [
-              3856,
-              414,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10183,
-            "title": "",
-            "bounding": [
-              4330.0,
-              332,
-              580,
-              125
-            ],
-            "color": "#5c8a66",
-            "flags": {}
-          },
-          {
-            "id": 10184,
-            "title": "",
-            "bounding": [
-              4400.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10185,
-            "title": "",
-            "bounding": [
-              4447.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10186,
-            "title": "",
-            "bounding": [
-              4400.0,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10187,
-            "title": "",
-            "bounding": [
-              4400.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10188,
-            "title": "",
-            "bounding": [
-              4476.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10189,
-            "title": "",
-            "bounding": [
-              4523.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10190,
-            "title": "",
-            "bounding": [
-              4476.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10191,
-            "title": "",
-            "bounding": [
-              4552.0,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10192,
-            "title": "",
-            "bounding": [
-              4576.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10193,
-            "title": "",
-            "bounding": [
-              4628.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10194,
-            "title": "",
-            "bounding": [
-              4628.0,
-              359,
-              59,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10195,
-            "title": "",
-            "bounding": [
-              4628.0,
-              389,
-              59,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10196,
-            "title": "",
-            "bounding": [
-              4673.0,
-              359,
-              15,
-              42
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10197,
-            "title": "",
-            "bounding": [
-              4702.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10198,
-            "title": "",
-            "bounding": [
-              4749.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10199,
-            "title": "",
-            "bounding": [
-              4702.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10200,
-            "title": "",
-            "bounding": [
-              4778.0,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10201,
-            "title": "",
-            "bounding": [
-              4801.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10202,
-            "title": "T07 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              3460,
-              520,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10203,
-            "title": "T07 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              4330,
-              520,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10204,
-            "title": "T08 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              3460,
-              2220,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10205,
-            "title": "T08 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              4330,
-              2220,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10206,
-            "title": "T09 (1ST UNIT) \u2014 1. GATE",
-            "bounding": [
-              3460,
-              3920,
-              628,
-              1535
-            ],
-            "color": "#2a6f4e",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10207,
-            "title": "T09 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              4330,
-              3920,
-              580,
-              1535
-            ],
-            "color": "#5c8a66",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10208,
-            "title": "",
-            "bounding": [
-              5314,
-              90,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10209,
-            "title": "",
-            "bounding": [
-              5368,
-              90,
-              18,
-              50
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10210,
-            "title": "",
-            "bounding": [
-              5314,
-              126,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10211,
-            "title": "",
-            "bounding": [
-              5314,
-              128,
-              18,
-              52
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10212,
-            "title": "",
-            "bounding": [
-              5314,
-              164,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10213,
-            "title": "",
-            "bounding": [
-              5404,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10214,
-            "title": "",
-            "bounding": [
-              5458,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10215,
-            "title": "",
-            "bounding": [
-              5420,
-              103,
-              16,
-              23
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10216,
-            "title": "",
-            "bounding": [
-              5433,
-              122,
-              16,
-              25
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10217,
-            "title": "",
-            "bounding": [
-              5443,
-              144,
-              16,
-              23
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10218,
-            "title": "",
-            "bounding": [
-              5494,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10219,
-            "title": "",
-            "bounding": [
-              5494,
-              90,
-              61,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10220,
-            "title": "",
-            "bounding": [
-              5494,
-              164,
-              61,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10221,
-            "title": "",
-            "bounding": [
-              5548,
-              101,
-              18,
-              68
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10222,
-            "title": "",
-            "bounding": [
-              5609,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10223,
-            "title": "",
-            "bounding": [
-              5663,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10224,
-            "title": "",
-            "bounding": [
-              5609,
-              164,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10225,
-            "title": "",
-            "bounding": [
-              5699,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10226,
-            "title": "",
-            "bounding": [
-              5753,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10227,
-            "title": "",
-            "bounding": [
-              5715,
-              103,
-              16,
-              23
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10228,
-            "title": "",
-            "bounding": [
-              5728,
-              122,
-              16,
-              25
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10229,
-            "title": "",
-            "bounding": [
-              5739,
-              144,
-              16,
-              23
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10230,
-            "title": "",
-            "bounding": [
-              5794,
-              90,
-              61,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10231,
-            "title": "",
-            "bounding": [
-              5816,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10232,
-            "title": "",
-            "bounding": [
-              5794,
-              164,
-              61,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10233,
-            "title": "",
-            "bounding": [
-              5879,
-              90,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10234,
-            "title": "",
-            "bounding": [
-              5906,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10235,
-            "title": "",
-            "bounding": [
-              5994,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10236,
-            "title": "",
-            "bounding": [
-              5994,
-              90,
-              65,
-              16
-            ],
-            "color": "#e2ad52",
+            "title": "T01 // 1ST UNIT A",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10237,
-            "title": "",
+            "locked": false,
             "bounding": [
-              5994,
-              127,
-              65,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              265,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10238,
-            "title": "",
-            "bounding": [
-              5994,
-              164,
-              67,
-              16
-            ],
-            "color": "#e2ad52",
+            "title": "T02 // 1ST UNIT A",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10239,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6046,
-              101,
-              18,
-              29
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              5590,
+              265,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10240,
-            "title": "",
-            "bounding": [
-              6048,
-              139,
-              18,
-              29
-            ],
-            "color": "#e2ad52",
+            "title": "T03 // 1ST UNIT A",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10241,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6095,
-              128,
-              50,
-              14
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              6730,
+              265,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10242,
-            "title": "",
-            "bounding": [
-              6174,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
+            "title": "T04 // 1ST UNIT A",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10243,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6174,
-              90,
-              67,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              7870,
+              265,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10244,
-            "title": "",
-            "bounding": [
-              6226,
-              90,
-              18,
-              49
-            ],
-            "color": "#e2ad52",
+            "title": "T05 // 1ST UNIT B",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10245,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6174,
-              127,
-              67,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              1085,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10246,
-            "title": "",
-            "bounding": [
-              6212,
-              139,
-              18,
-              20
-            ],
-            "color": "#e2ad52",
+            "title": "T06 // 1ST UNIT B",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10247,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6225,
-              155,
-              22,
-              25
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              5590,
+              1085,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10248,
-            "title": "",
-            "bounding": [
-              6264,
-              90,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
+            "title": "T07 // 1ST UNIT B",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10249,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6264,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              6730,
+              1085,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10250,
-            "title": "",
-            "bounding": [
-              6318,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
+            "title": "T08 // 1ST UNIT B",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10251,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6264,
-              164,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              7870,
+              1085,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10252,
-            "title": "",
-            "bounding": [
-              6354,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
+            "title": "T09 // 1ST UNIT C",
+            "color": "#1f4e3d",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10253,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6354,
-              164,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              1905,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10254,
-            "title": "",
-            "bounding": [
-              6444,
-              90,
-              18,
-              90
-            ],
-            "color": "#e2ad52",
+            "title": "T10 // B-ROLL C",
+            "color": "#5b21b6",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10255,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6444,
-              164,
-              72,
-              16
-            ],
-            "color": "#e2ad52",
-            "font_size": 24,
-            "flags": {}
+              5590,
+              1905,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10256,
-            "title": "",
-            "bounding": [
-              5269,
-              198,
-              1292,
-              24
-            ],
-            "color": "#c9963e",
+            "title": "T11 // B-ROLL C",
+            "color": "#5b21b6",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10257,
-            "title": "",
-            "bounding": [
-              5190.0,
-              332,
-              620,
-              125
-            ],
-            "color": "#2a6f4e",
-            "flags": {}
-          },
-          {
-            "id": 10258,
-            "title": "",
-            "bounding": [
-              5358,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10259,
-            "title": "",
-            "bounding": [
-              5358,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10260,
-            "title": "",
-            "bounding": [
-              5358,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10261,
-            "title": "",
-            "bounding": [
-              5405,
-              389,
-              15,
-              38
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10262,
-            "title": "",
-            "bounding": [
-              5386,
-              389,
-              34,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10263,
-            "title": "",
-            "bounding": [
-              5434,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10264,
-            "title": "",
-            "bounding": [
-              5481,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10265,
-            "title": "",
-            "bounding": [
-              5434,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10266,
-            "title": "",
-            "bounding": [
-              5434,
-              389,
-              62,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10267,
-            "title": "",
-            "bounding": [
-              5510,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10268,
-            "title": "",
-            "bounding": [
-              5533,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10269,
-            "title": "",
-            "bounding": [
-              5586,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10270,
-            "title": "",
-            "bounding": [
-              5586,
-              359,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10271,
-            "title": "",
-            "bounding": [
-              5586,
-              387,
-              47,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10272,
-            "title": "",
-            "bounding": [
-              5586,
-              414,
-              57,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10273,
-            "title": "",
+            "locked": false,
             "bounding": [
-              6060.0,
-              332,
-              580,
-              125
-            ],
-            "color": "#5c8a66",
-            "flags": {}
+              6730,
+              1905,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10274,
-            "title": "",
-            "bounding": [
-              6130.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10275,
-            "title": "",
-            "bounding": [
-              6177.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10276,
-            "title": "",
-            "bounding": [
-              6130.0,
-              359,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10277,
-            "title": "",
-            "bounding": [
-              6130.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10278,
-            "title": "",
-            "bounding": [
-              6206.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10279,
-            "title": "",
-            "bounding": [
-              6253.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10280,
-            "title": "",
-            "bounding": [
-              6206.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10281,
-            "title": "",
-            "bounding": [
-              6282.0,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10282,
-            "title": "",
-            "bounding": [
-              6306.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10283,
-            "title": "",
-            "bounding": [
-              6358.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10284,
-            "title": "",
-            "bounding": [
-              6358.0,
-              359,
-              59,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10285,
-            "title": "",
-            "bounding": [
-              6358.0,
-              389,
-              59,
-              12
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10286,
-            "title": "",
-            "bounding": [
-              6403.0,
-              359,
-              15,
-              42
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10287,
-            "title": "",
-            "bounding": [
-              6432.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10288,
-            "title": "",
-            "bounding": [
-              6479.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10289,
-            "title": "",
-            "bounding": [
-              6432.0,
-              414,
-              62,
-              13
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10290,
-            "title": "",
-            "bounding": [
-              6508.0,
-              359,
-              62,
-              14
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10291,
-            "title": "",
-            "bounding": [
-              6531.0,
-              359,
-              15,
-              68
-            ],
-            "color": "#f4d998",
-            "flags": {}
-          },
-          {
-            "id": 10292,
-            "title": "T10 (2ND UNIT B-ROLL) \u2014 1. GATE",
-            "bounding": [
-              5190,
-              520,
-              628,
-              1535
-            ],
-            "color": "#6d4c7d",
-            "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10293,
-            "title": "T10 \u2014 2. DAILIES MONITOR",
-            "bounding": [
-              6060,
-              520,
-              580,
-              1535
-            ],
-            "color": "#7a6b38",
+            "title": "T12 // B-ROLL C",
+            "color": "#5b21b6",
             "font_size": 24,
-            "flags": {}
-          },
-          {
-            "id": 10294,
-            "title": "T11 (2ND UNIT B-ROLL) \u2014 1. GATE",
+            "locked": false,
             "bounding": [
-              5190,
-              2220,
-              628,
-              1535
-            ],
-            "color": "#6d4c7d",
-            "font_size": 24,
-            "flags": {}
+              7870,
+              1905,
+              1020,
+              695
+            ]
           },
           {
-            "id": 10295,
-            "title": "T11 \u2014 2. DAILIES MONITOR",
+            "title": "ROW 1 \u2014 1ST UNIT A/B (T01\u2013T04)",
+            "color": "#2d2d2d",
+            "font_size": 28,
+            "locked": false,
             "bounding": [
-              6060,
-              2220,
-              580,
-              1535
-            ],
-            "color": "#7a6b38",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              265,
+              4560,
+              855
+            ]
           },
           {
-            "id": 10296,
-            "title": "T12 (2ND UNIT B-ROLL) \u2014 1. GATE",
+            "title": "ROW 2 \u2014 1ST UNIT B/C (T05\u2013T08)",
+            "color": "#2d2d2d",
+            "font_size": 28,
+            "locked": false,
             "bounding": [
-              5190,
-              3920,
-              628,
-              1535
-            ],
-            "color": "#6d4c7d",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              1085,
+              4560,
+              855
+            ]
           },
           {
-            "id": 10297,
-            "title": "T12 \u2014 2. DAILIES MONITOR",
+            "title": "ROW 3 \u2014 1ST UNIT C + 2ND UNIT B-ROLL (T09\u2013T12)",
+            "color": "#2d2d2d",
+            "font_size": 28,
+            "locked": false,
             "bounding": [
-              6060,
-              3920,
-              580,
-              1535
-            ],
-            "color": "#7a6b38",
-            "font_size": 24,
-            "flags": {}
+              4450,
+              1905,
+              4560,
+              855
+            ]
           }
         ],
         "links": [
           {
-            "id": 60000,
-            "origin_id": 3000,
+            "id": 200000,
+            "origin_id": 20000,
             "origin_slot": 0,
-            "target_id": 3002,
+            "target_id": 20002,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 200001,
+            "origin_id": 20002,
+            "origin_slot": 0,
+            "target_id": 20005,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 200002,
+            "origin_id": 20018,
+            "origin_slot": 0,
+            "target_id": 20017,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60001,
-            "origin_id": 3001,
+            "id": 200003,
+            "origin_id": 20019,
             "origin_slot": 0,
-            "target_id": 3002,
+            "target_id": 20020,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 200004,
+            "origin_id": 20016,
+            "origin_slot": 0,
+            "target_id": 20003,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 200005,
+            "origin_id": 20001,
+            "origin_slot": 0,
+            "target_id": 20003,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 200006,
+            "origin_id": 20018,
+            "origin_slot": 1,
+            "target_id": 20004,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 200007,
+            "origin_id": 20018,
+            "origin_slot": 2,
+            "target_id": 20004,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 200008,
+            "origin_id": 20009,
+            "origin_slot": 0,
+            "target_id": 20011,
+            "target_slot": 0,
+            "type": "VAE"
+          },
+          {
+            "id": 200009,
+            "origin_id": 20007,
+            "origin_slot": 0,
+            "target_id": 20012,
+            "target_slot": 0,
+            "type": "VAE"
+          },
+          {
+            "id": 200010,
+            "origin_id": 20005,
+            "origin_slot": 0,
+            "target_id": 20013,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 200011,
+            "origin_id": 20020,
+            "origin_slot": 3,
+            "target_id": 20014,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 200013,
+            "origin_id": 20021,
+            "origin_slot": 0,
+            "target_id": 20003,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 200014,
+            "origin_id": 20022,
+            "origin_slot": 0,
+            "target_id": 20015,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 200015,
+            "origin_id": 20013,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 200016,
+            "origin_id": 20003,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 200017,
+            "origin_id": 20003,
+            "origin_slot": 1,
+            "target_id": 20022,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 200018,
+            "origin_id": 20008,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 200019,
+            "origin_id": 20011,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 4,
+            "type": "VAE"
+          },
+          {
+            "id": 200020,
+            "origin_id": 20014,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 5,
+            "type": "AUDIO"
+          },
+          {
+            "id": 200021,
+            "origin_id": 20012,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 6,
+            "type": "VAE"
+          },
+          {
+            "id": 200022,
+            "origin_id": 20010,
+            "origin_slot": 0,
+            "target_id": 20022,
+            "target_slot": 7,
+            "type": "FLOAT"
+          },
+          {
+            "id": 200023,
+            "origin_id": 20019,
+            "origin_slot": 0,
+            "target_id": 20015,
+            "target_slot": 2,
+            "type": "AUDIO"
+          },
+          {
+            "id": 200024,
+            "origin_id": 20021,
+            "origin_slot": 0,
+            "target_id": 20015,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 200025,
+            "origin_id": 20006,
+            "origin_slot": 0,
+            "target_id": 20016,
+            "target_slot": 1,
+            "type": "CLIP"
+          },
+          {
+            "id": 200026,
+            "origin_id": 20006,
+            "origin_slot": 0,
+            "target_id": 20001,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 200027,
+            "origin_id": 20009,
+            "origin_slot": 0,
+            "target_id": 20008,
+            "target_slot": 0,
+            "type": "VAE"
+          },
+          {
+            "id": 200028,
+            "origin_id": 20004,
+            "origin_slot": 0,
+            "target_id": 20008,
+            "target_slot": 2,
+            "type": "LATENT"
+          },
+          {
+            "id": 200029,
+            "origin_id": 20017,
+            "origin_slot": 0,
+            "target_id": 20008,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 200030,
+            "origin_id": 20023,
+            "origin_slot": 0,
+            "target_id": 20019,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 200031,
+            "origin_id": 20023,
+            "origin_slot": 1,
+            "target_id": 20019,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 200032,
+            "origin_id": 20023,
+            "origin_slot": 2,
+            "target_id": 20010,
+            "target_slot": 0,
+            "type": "FLOAT"
+          },
+          {
+            "id": 200033,
+            "origin_id": 20023,
+            "origin_slot": 3,
+            "target_id": 20004,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 200034,
+            "origin_id": 20023,
+            "origin_slot": 4,
+            "target_id": 20021,
+            "target_slot": 0,
+            "type": "FLOAT"
+          },
+          {
+            "id": 200041,
+            "origin_id": 20024,
+            "origin_slot": 0,
+            "target_id": 20026,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 200042,
+            "origin_id": 20025,
+            "origin_slot": 0,
+            "target_id": 20026,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60002,
-            "origin_id": 3002,
+            "id": 200043,
+            "origin_id": 20026,
             "origin_slot": 1,
-            "target_id": 3003,
+            "target_id": 20027,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60003,
-            "origin_id": 3004,
+            "id": 200044,
+            "origin_id": 20028,
             "origin_slot": 0,
-            "target_id": 3006,
+            "target_id": 20030,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60004,
-            "origin_id": 3005,
+            "id": 200045,
+            "origin_id": 20029,
             "origin_slot": 0,
-            "target_id": 3006,
+            "target_id": 20030,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60005,
-            "origin_id": 3006,
+            "id": 200046,
+            "origin_id": 20030,
             "origin_slot": 1,
-            "target_id": 3007,
+            "target_id": 20031,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60006,
-            "origin_id": 3008,
+            "id": 200047,
+            "origin_id": 20032,
             "origin_slot": 0,
-            "target_id": 3010,
+            "target_id": 20034,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60007,
-            "origin_id": 3009,
+            "id": 200048,
+            "origin_id": 20033,
             "origin_slot": 0,
-            "target_id": 3010,
+            "target_id": 20034,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60008,
-            "origin_id": 3010,
+            "id": 200049,
+            "origin_id": 20034,
             "origin_slot": 1,
-            "target_id": 3011,
+            "target_id": 20035,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60009,
-            "origin_id": 3012,
+            "id": 200050,
+            "origin_id": 20036,
             "origin_slot": 0,
-            "target_id": 3014,
+            "target_id": 20038,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60010,
-            "origin_id": 3013,
+            "id": 200051,
+            "origin_id": 20037,
             "origin_slot": 0,
-            "target_id": 3014,
+            "target_id": 20038,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60011,
-            "origin_id": 3014,
+            "id": 200052,
+            "origin_id": 20038,
             "origin_slot": 1,
-            "target_id": 3015,
+            "target_id": 20039,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60012,
-            "origin_id": 3016,
+            "id": 200053,
+            "origin_id": 20040,
             "origin_slot": 0,
-            "target_id": 3018,
+            "target_id": 20042,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60013,
-            "origin_id": 3017,
+            "id": 200054,
+            "origin_id": 20041,
             "origin_slot": 0,
-            "target_id": 3018,
+            "target_id": 20042,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60014,
-            "origin_id": 3018,
+            "id": 200055,
+            "origin_id": 20042,
             "origin_slot": 1,
-            "target_id": 3019,
+            "target_id": 20043,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60015,
-            "origin_id": 3020,
+            "id": 200056,
+            "origin_id": 20044,
             "origin_slot": 0,
-            "target_id": 3022,
+            "target_id": 20046,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60016,
-            "origin_id": 3021,
+            "id": 200057,
+            "origin_id": 20045,
             "origin_slot": 0,
-            "target_id": 3022,
+            "target_id": 20046,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60017,
-            "origin_id": 3022,
+            "id": 200058,
+            "origin_id": 20046,
             "origin_slot": 1,
-            "target_id": 3023,
+            "target_id": 20047,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60018,
-            "origin_id": 3024,
+            "id": 200059,
+            "origin_id": 20048,
             "origin_slot": 0,
-            "target_id": 3026,
+            "target_id": 20050,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60019,
-            "origin_id": 3025,
+            "id": 200060,
+            "origin_id": 20049,
             "origin_slot": 0,
-            "target_id": 3026,
+            "target_id": 20050,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60020,
-            "origin_id": 3026,
+            "id": 200061,
+            "origin_id": 20050,
             "origin_slot": 1,
-            "target_id": 3027,
+            "target_id": 20051,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60021,
-            "origin_id": 3028,
+            "id": 200062,
+            "origin_id": 20052,
             "origin_slot": 0,
-            "target_id": 3030,
+            "target_id": 20054,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60022,
-            "origin_id": 3029,
+            "id": 200063,
+            "origin_id": 20053,
             "origin_slot": 0,
-            "target_id": 3030,
+            "target_id": 20054,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60023,
-            "origin_id": 3030,
+            "id": 200064,
+            "origin_id": 20054,
             "origin_slot": 1,
-            "target_id": 3031,
+            "target_id": 20055,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60024,
-            "origin_id": 3032,
+            "id": 200065,
+            "origin_id": 20056,
             "origin_slot": 0,
-            "target_id": 3034,
+            "target_id": 20058,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60025,
-            "origin_id": 3033,
+            "id": 200066,
+            "origin_id": 20057,
             "origin_slot": 0,
-            "target_id": 3034,
+            "target_id": 20058,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60026,
-            "origin_id": 3034,
+            "id": 200067,
+            "origin_id": 20058,
             "origin_slot": 1,
-            "target_id": 3035,
+            "target_id": 20059,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60027,
-            "origin_id": 3036,
+            "id": 200068,
+            "origin_id": 20060,
             "origin_slot": 0,
-            "target_id": 3038,
+            "target_id": 20062,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60028,
-            "origin_id": 3037,
+            "id": 200069,
+            "origin_id": 20061,
             "origin_slot": 0,
-            "target_id": 3038,
+            "target_id": 20062,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60029,
-            "origin_id": 3038,
+            "id": 200070,
+            "origin_id": 20062,
             "origin_slot": 1,
-            "target_id": 3039,
+            "target_id": 20063,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60030,
-            "origin_id": 3040,
+            "id": 200071,
+            "origin_id": 20064,
             "origin_slot": 0,
-            "target_id": 3042,
+            "target_id": 20066,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60031,
-            "origin_id": 3041,
+            "id": 200072,
+            "origin_id": 20065,
             "origin_slot": 0,
-            "target_id": 3042,
+            "target_id": 20066,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60032,
-            "origin_id": 3042,
+            "id": 200073,
+            "origin_id": 20066,
             "origin_slot": 1,
-            "target_id": 3043,
+            "target_id": 20067,
             "target_slot": 0,
             "type": "VIDEO"
           },
           {
-            "id": 60033,
-            "origin_id": 3044,
+            "id": 200074,
+            "origin_id": 20068,
             "origin_slot": 0,
-            "target_id": 3046,
+            "target_id": 20070,
             "target_slot": 0,
             "type": "IMAGE"
           },
           {
-            "id": 60034,
-            "origin_id": 3045,
+            "id": 200075,
+            "origin_id": 20069,
             "origin_slot": 0,
-            "target_id": 3046,
+            "target_id": 20070,
             "target_slot": 1,
             "type": "AUDIO"
           },
           {
-            "id": 60035,
-            "origin_id": 3046,
+            "id": 200076,
+            "origin_id": 20070,
             "origin_slot": 1,
-            "target_id": 3047,
+            "target_id": 20071,
             "target_slot": 0,
             "type": "VIDEO"
           }
         ],
         "extra": {
-          "workflowRendererVersion": "LG"
+          "linkRenderMode": 0
         }
       },
       {
@@ -12501,24 +10494,5 @@
         }
       }
     ]
-  },
-  "config": {},
-  "extra": {
-    "frontendVersion": "1.61.17",
-    "workflowRendererVersion": "LG",
-    "linearMode": false,
-    "VHS_KeepIntermediate": true,
-    "VHS_MetadataImage": true,
-    "VHS_latentpreview": false,
-    "VHS_latentpreviewrate": 0,
-    "comfy_fork_version": "feature/av_inference@a6994ed1",
-    "ds": {
-      "scale": 0.9,
-      "offset": [
-        60,
-        40
-      ]
-    }
-  },
-  "version": 0.4
+  }
 }

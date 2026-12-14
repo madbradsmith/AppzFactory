@@ -100,23 +100,45 @@ function getSubgraphNodeAndGraph(rootGraph) {
 function discoverTowers(graph) {
   const towers = {};
   for (let i = 1; i <= 12; i++) {
-    towers[i] = { num: i, imageNode: null, audioNode: null, gateNode: null, outputNode: null, ownerGraph: null };
+    towers[i] = {
+      num: i,
+      imageNode: null,
+      audioNode: null,
+      gateNode: null,
+      promptNode: null,
+      seedNode: null,
+      strengthNode: null,
+      outputNode: null,
+      allNodes: [],
+      ownerGraph: null,
+    };
   }
   const { targetGraph } = getSubgraphNodeAndGraph(graph);
   const nodes = targetGraph?._nodes || targetGraph?.nodes || [];
   for (const n of nodes) {
     const title = String(n.title || "");
+    const cls = n.type || n.comfyClass || "";
     const tMatch = title.match(/^T(\d{2})\s*\/\//i);
     if (tMatch) {
       const idx = parseInt(tMatch[1], 10);
       if (idx >= 1 && idx <= 12) {
-        towers[idx].ownerGraph = targetGraph;
-        if (n.type === "LoadImage" || n.comfyClass === "LoadImage") {
-          towers[idx].imageNode = n;
-        } else if (n.type === "LoadAudio" || n.comfyClass === "LoadAudio") {
-          towers[idx].audioNode = n;
-        } else {
-          towers[idx].gateNode = n;
+        const tw = towers[idx];
+        tw.ownerGraph = targetGraph;
+        tw.allNodes.push(n);
+        if (cls === "LoadImage") {
+          tw.imageNode = n;
+        } else if (cls === "LoadAudio") {
+          tw.audioNode = n;
+        } else if (cls === "CLIPTextEncode" && /Positive Prompt/i.test(title)) {
+          tw.promptNode = n;
+        } else if (cls === "RandomNoise") {
+          tw.seedNode = n;
+        } else if (cls === "LTXVImgToVideoInplace") {
+          tw.strengthNode = n;
+        } else if (cls === "DirectorGateAutoDuration" || /Director's Gate|DIRECTOR'S GATE/i.test(title)) {
+          tw.gateNode = n;
+        } else if (!tw.gateNode && n.subgraph) {
+          tw.gateNode = n;
         }
       }
       continue;
@@ -127,6 +149,7 @@ function discoverTowers(graph) {
       if (idx >= 1 && idx <= 12) {
         towers[idx].ownerGraph = targetGraph;
         towers[idx].outputNode = n;
+        towers[idx].allNodes.push(n);
       }
     }
   }
@@ -134,11 +157,13 @@ function discoverTowers(graph) {
 }
 
 function getTowerNodes(tower) {
+  if (tower.allNodes && tower.allNodes.length) return tower.allNodes;
   return [tower.imageNode, tower.audioNode, tower.gateNode, tower.outputNode].filter(Boolean);
 }
 
 function isTowerArmed(tower) {
-  const nodes = getTowerNodes(tower);
+  const keyNodes = [tower.imageNode, tower.outputNode].filter(Boolean);
+  const nodes = keyNodes.length ? keyNodes : getTowerNodes(tower);
   if (!nodes.length) return false;
   return nodes.every((n) => (n.mode ?? 0) === 0);
 }
@@ -157,23 +182,24 @@ function setTowerArmed(tower, armed) {
   app.graph?.setDirtyCanvas?.(true, true);
 }
 
-function openLevel2Subgraph(focusRect = null) {
+function openLayer2CircuitBoard(towerNum = null) {
+  try {
+    app.ui?.settings?.setSettingValue?.("Comfy.LinkRenderMode", 0);
+    if (app.canvas) app.canvas.links_render_mode = 0;
+  } catch (_) {}
   const { hostNode, targetGraph } = getSubgraphNodeAndGraph(app.graph);
   if (hostNode && targetGraph && targetGraph !== app.graph && typeof app.canvas?.openSubgraph === "function") {
     app.canvas.openSubgraph(targetGraph, hostNode);
     setTimeout(() => {
-      if (focusRect) {
-        centerCanvasOnRect(focusRect.x, focusRect.y, focusRect.w, focusRect.h, 40);
+      if (app.canvas) app.canvas.links_render_mode = 0;
+      if (towerNum && towerNum >= 1 && towerNum <= 12) {
+        const baseY = (towerNum - 1) * 3400 + 100;
+        centerCanvasOnRect(40, baseY, 10200, 3100, 40);
       } else {
-        centerCanvasOnRect(-100, -560, 6800, 6000, 30);
+        centerCanvasOnRect(40, 100, 10200, 3100, 40);
       }
     }, 120);
     return;
-  }
-  if (focusRect) {
-    centerCanvasOnRect(focusRect.x, focusRect.y, focusRect.w, focusRect.h, 40);
-  } else {
-    centerCanvasOnRect(-100, -560, 6800, 6000, 30);
   }
 }
 
@@ -188,7 +214,8 @@ function getTowerAudio(tower) {
 }
 
 function getTowerPrompt(tower) {
-  const w = getWidget(tower.gateNode, ["text", "prompt"]) || tower.gateNode?.widgets?.[0];
+  const pNode = tower.promptNode || tower.gateNode;
+  const w = getWidget(pNode, ["text", "prompt"]) || pNode?.widgets?.[0];
   return w?.value ? String(w.value) : "";
 }
 
@@ -226,9 +253,12 @@ function openPromptModal(tower, unitInfo, onSaved) {
 
   const imgName = getTowerImage(tower);
   const audName = getTowerAudio(tower);
-  const promptW = getWidget(tower.gateNode, ["text", "prompt"]) || tower.gateNode?.widgets?.[0];
-  const seedW = getWidget(tower.gateNode, ["noise_seed", "seed"]);
-  const strW = getWidget(tower.gateNode, ["img_strength", "strength"]);
+  const promptNode = tower.promptNode || tower.gateNode;
+  const seedNode = tower.seedNode || tower.gateNode;
+  const strNode = tower.strengthNode || tower.gateNode;
+  const promptW = getWidget(promptNode, ["text", "prompt"]) || promptNode?.widgets?.[0];
+  const seedW = getWidget(seedNode, ["noise_seed", "seed"]);
+  const strW = getWidget(strNode, ["img_strength", "strength"]);
   const acceptW = getWidget(tower.gateNode, ["accept_settings"]);
 
   const header = document.createElement("div");
@@ -348,9 +378,9 @@ function openPromptModal(tower, unitInfo, onSaved) {
   saveBtn.style.cssText =
     "background:#d4a843;color:#0a0f0d;border:none;border-radius:6px;padding:7px 16px;font-weight:800;cursor:pointer;";
   saveBtn.onclick = () => {
-    if (promptW) setWidgetValue(tower.gateNode, promptW, textarea.value);
-    if (seedW) setWidgetValue(tower.gateNode, seedW, Number(seedInput.value));
-    if (strW) setWidgetValue(tower.gateNode, strW, Number(strInput.value));
+    if (promptW) setWidgetValue(promptNode, promptW, textarea.value);
+    if (seedW) setWidgetValue(seedNode, seedW, Number(seedInput.value));
+    if (strW) setWidgetValue(strNode, strW, Number(strInput.value));
     if (acceptW) setWidgetValue(tower.gateNode, acceptW, true);
     overlay.remove();
     onSaved?.();
@@ -484,7 +514,7 @@ app.registerExtension({
     const titleWrap = document.createElement("div");
     titleWrap.style.cssText = "display:flex;align-items:center;gap:10px;";
     const brand = document.createElement("div");
-    brand.textContent = "🎬 LAMB DIRECTOR'S DECK — LEVEL 1";
+    brand.innerHTML = `🎬 EVOLUM STUDIO — DIRECTOR'S DECK <span style="margin-left:8px;font-size:10px;font-weight:700;color:#94a3b8;background:#0f1f18;border:1px solid #1f3d2f;border-radius:999px;padding:2px 8px;letter-spacing:0.04em;">Skinned by LAMB</span>`;
     brand.style.cssText = "font-size:15px;font-weight:900;letter-spacing:0.06em;color:#f3c969;";
     const countBadge = document.createElement("span");
     countBadge.style.cssText =
@@ -557,17 +587,17 @@ app.registerExtension({
     );
 
     const viewL2Btn = makeTopBtn(
-      "🔭 Dive Into Level 2 (12 Towers)",
+      "⚡ Open Layer 2 (Node Schematic)",
       "#1c1917",
       "#d4a843",
       "#f3c969",
       () => {
-        openLevel2Subgraph(null);
+        openLayer2CircuitBoard(null);
       }
     );
 
     const snapL1Btn = makeTopBtn(
-      "🎯 Center Level 1",
+      "🎯 Center Layer 1",
       "#1c1917",
       "#78716c",
       "#e7e5e4",
@@ -607,10 +637,11 @@ app.registerExtension({
               body: JSON.stringify({ image_name: imgName, storyboard_images: [imgName], audio_name: audName }),
             });
             const data = await resp.json();
-            if (resp.ok && data.ok && data.suggested_prompt && t.gateNode) {
-              const pw = getWidget(t.gateNode, ["text", "prompt"]) || t.gateNode.widgets?.[0];
+            const pNode = t.promptNode || t.gateNode;
+            if (resp.ok && data.ok && data.suggested_prompt && pNode) {
+              const pw = getWidget(pNode, ["text", "prompt"]) || pNode.widgets?.[0];
               const aw = getWidget(t.gateNode, ["accept_settings"]);
-              if (pw) setWidgetValue(t.gateNode, pw, data.suggested_prompt);
+              if (pw) setWidgetValue(pNode, pw, data.suggested_prompt);
               if (aw) setWidgetValue(t.gateNode, aw, true);
             }
           } catch (err) {
@@ -626,8 +657,10 @@ app.registerExtension({
     );
 
     actions.append(syncAllAudioBtn, autoPromptAllBtn, autoArmBtn, viewL2Btn, snapL1Btn);
+    actions.dataset.evolumActionBar = "1";
     topBar.append(titleWrap, actions);
     root.appendChild(topBar);
+    window.addEventListener("evolum:deck-refresh", () => { try { renderDeck(); } catch (_) {} });
 
     // 4-Column x 3-Row Studio Grid matching Level 2 exact column layout
     const grid = document.createElement("div");
@@ -758,20 +791,13 @@ app.registerExtension({
 
           const jumpBtn = document.createElement("button");
           jumpBtn.type = "button";
-          jumpBtn.textContent = "🔭";
-          jumpBtn.title = `Jump down to Tower T${String(tNum).padStart(2, "0")} in Level 2`;
+          jumpBtn.textContent = "⚡";
+          jumpBtn.title = `Open Layer 2 Engine Circuit Board for Tower T${String(tNum).padStart(2, "0")}`;
           jumpBtn.style.cssText =
             "background:#1c1917;color:#f3c969;border:1px solid #44403c;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer;";
           jumpBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (tower.imageNode) {
-              openLevel2Subgraph({
-                x: tower.imageNode.pos[0] - 120,
-                y: tower.imageNode.pos[1] - 160,
-                w: 1520,
-                h: 1380,
-              });
-            }
+            openLayer2CircuitBoard(tNum);
           });
 
           rightBtns.append(armBtn, jumpBtn);

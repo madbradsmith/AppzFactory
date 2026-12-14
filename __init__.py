@@ -4,6 +4,7 @@ from .director_deck_node import LAMBDirectorDeck
 from .dailies_wall_node import LAMBDailiesWall
 from . import vast_bridge  # noqa: F401 (registers /lamb/gpu/* routes)
 from . import resolve_exporter  # noqa: F401 (registers /lamb/resolve/export route)
+from . import evolum_frontdoor  # noqa: F401 (registers /evolum/* routes)
 
 NODE_CLASS_MAPPINGS = {
     "DirectorGateAutoDuration": DirectorGateAutoDuration,

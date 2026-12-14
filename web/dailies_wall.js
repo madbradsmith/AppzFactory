@@ -139,7 +139,7 @@ function createWallWidget(node) {
   const goldStyle = "background:linear-gradient(180deg,#e7bc58,#c6962d);color:#08110d;border:1px solid #f7d989;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;";
 
   header.innerHTML = `
-    <span>🎬 LAMB DAILIES OUTPUT WALL — LEVEL 1</span>
+    <span>🎬 EVOLUM STUDIO — DAILIES WALL <span style="margin-left:6px;font-size:9px;font-weight:700;color:#94a3b8;background:#0f1f18;border:1px solid #1f3d2f;border-radius:999px;padding:2px 7px;letter-spacing:0.04em;">Skinned by LAMB</span></span>
     <span id="lamb-rendered-count" style="color:#34d399;">0/${TAKES_COUNT}</span>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button id="lamb-watch-cut" style="${goldStyle}">▶ Watch Full Cut</button>

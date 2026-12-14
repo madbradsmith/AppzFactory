@@ -1,6 +1,8 @@
 import { app } from "../../scripts/app.js";
 
 const THEME_STYLE_ID = "lamb-studio-theme-css";
+const CONTAINER_SG_ID = "a1b2c3d4-1212-4a00-8b00-000000001200";
+
 const THEME_CSS = `
   .lamb-l2-faceplate {
     width: 100%;
@@ -45,9 +47,9 @@ const THEME_CSS = `
   .lamb-l2-engine {
     font-size: 10px;
     font-weight: 700;
-    color: #f3c969;
-    background: #1b170a;
-    border: 1px solid #7c5f1f;
+    color: #94a3b8;
+    background: #0f1f18;
+    border: 1px solid #1f3d2f;
     border-radius: 999px;
     padding: 2px 8px;
   }
@@ -87,7 +89,10 @@ const THEME_CSS = `
     background: #0e221a;
     border: 1px solid #1f513d;
     color: #6ee7b7;
+    cursor: pointer;
+    transition: filter 0.15s ease;
   }
+  .lamb-l2-pill:hover { filter: brightness(1.18); }
   .lamb-l2-pill.broll {
     background: #1f1230;
     border-color: #7e22ce;
@@ -140,6 +145,15 @@ const THEME_CSS = `
     border: 1px solid #10b981;
     color: #6ee7b7;
   }
+  .lamb-subgraph-hud .skin-pill {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #0f1f18;
+    border: 1px solid #1f3d2f;
+    color: #94a3b8;
+  }
 `;
 
 function ensureThemeStyles() {
@@ -150,13 +164,72 @@ function ensureThemeStyles() {
   document.head.appendChild(s);
 }
 
+function enforceStraightPCBLinks() {
+  try {
+    app.ui?.settings?.setSettingValue?.("Comfy.LinkRenderMode", 0);
+    if (app.canvas) {
+      app.canvas.links_render_mode = 0;
+    }
+  } catch (_) {}
+}
+
+function isEngineCoreHost(node) {
+  if (!node) return false;
+  const title = String(node.title || "");
+  return (
+    node.type === CONTAINER_SG_ID ||
+    title.includes("LAMB 12-TOWER STUDIO") ||
+    title.includes("LAMB ENGINE CORE") ||
+    title.includes("EVOLUM STUDIO — ENGINE CORE")
+  );
+}
+
+function centerOnTowerRow(towerNum = 1) {
+  const canvas = app.canvas;
+  if (!canvas?.ds || !canvas?.canvas) return;
+  const cw = canvas.canvas.width / (window.devicePixelRatio || 1);
+  const ch = canvas.canvas.height / (window.devicePixelRatio || 1);
+  if (!cw || !ch) return;
+  const y = (Math.max(1, Math.min(12, towerNum)) - 1) * 3400 + 100;
+  const w = 10200;
+  const h = 3100;
+  const scale = Math.min(Math.max(Math.min((cw - 80) / w, (ch - 80) / h), 0.08), 0.9);
+  canvas.ds.scale = scale;
+  canvas.ds.offset[0] = cw / (2 * scale) - (40 + w / 2);
+  canvas.ds.offset[1] = ch / (2 * scale) - (y + h / 2);
+  canvas.setDirty(true, true);
+}
+
+function openLayer2Schematic(node, towerNum = 1) {
+  enforceStraightPCBLinks();
+  const host = node || (app.graph?._nodes || []).find(isEngineCoreHost);
+  const sg = host?.subgraph || app.graph?.subgraphs?.get?.(CONTAINER_SG_ID);
+  if (!sg) return false;
+  if (typeof app.canvas?.openSubgraph === "function" && host) {
+    app.canvas.openSubgraph(sg, host);
+  } else if (typeof app.canvas?.setGraph === "function") {
+    app.canvas.setGraph(sg);
+  } else {
+    return false;
+  }
+  setTimeout(() => {
+    enforceStraightPCBLinks();
+    centerOnTowerRow(towerNum);
+  }, 110);
+  return true;
+}
+
+window.LAMB_OPEN_ENGINE_CIRCUIT_BOARD = (_unitType = "1st", towerNum = null) => {
+  const t = towerNum || (_unitType === "2nd" ? 10 : 1);
+  return openLayer2Schematic(null, t);
+};
+
 function countArmedTowers(subgraphNode) {
   try {
     const nodes = subgraphNode?.subgraph?._nodes || [];
     if (!nodes.length) return { armed: 0, total: 12 };
-    // Count tower subgraphs or SaveVideo nodes not bypassed/muted (mode === 0)
-    const towers = nodes.filter(n => /TOWER|T\d{2}|DAILIES/i.test(n.title || ""));
-    const pool = towers.length ? towers : nodes;
+    const dailies = nodes.filter(n => /DAILIES\s*\d{2}/i.test(n.title || ""));
+    const pool = dailies.length ? dailies : nodes;
     const total = Math.min(12, Math.max(1, pool.length));
     const armed = pool.filter(n => (n.mode ?? 0) === 0).length;
     return { armed: Math.min(armed, total), total };
@@ -165,8 +238,8 @@ function countArmedTowers(subgraphNode) {
   }
 }
 
-function attachLevel2Faceplate(node) {
-  if (!node || !node.title || !node.title.includes("LAMB 12-TOWER STUDIO")) return;
+function attachEngineCoreFaceplate(node) {
+  if (!isEngineCoreHost(node)) return;
   if ((node.widgets || []).some(w => w.name === "lamb_l2_faceplate")) return;
 
   ensureThemeStyles();
@@ -180,37 +253,36 @@ function attachLevel2Faceplate(node) {
   const stats = countArmedTowers(node);
   el.innerHTML = `
     <div class="lamb-l2-top">
-      <span class="lamb-l2-badge"><span class="lamb-l2-led"></span>ENGINE BAY ONLINE</span>
-      <span class="lamb-l2-engine">InfiniteTalk · 12 Towers</span>
+      <span class="lamb-l2-badge"><span class="lamb-l2-led"></span>ENGINE CORE ONLINE</span>
+      <span class="lamb-l2-engine">Skinned by LAMB</span>
     </div>
     <div class="lamb-l2-center">
-      <div class="lamb-l2-title">LAMB LEVEL 2 ENGINE CORE</div>
+      <div class="lamb-l2-title">EVOLUM STUDIO ENGINE</div>
       <div class="lamb-l2-armed" data-armed-text="1">${stats.armed} / ${stats.total} TOWERS ACTIVE</div>
-      <div class="lamb-l2-sub">Clean 4-Level Nested Subgraph · Zero Noodle Clutter</div>
+      <div class="lamb-l2-sub">True 2-Layer · Direct to Full 12-Tower Node Schematic</div>
     </div>
     <div class="lamb-l2-pills">
-      <div class="lamb-l2-pill">1ST UNIT A · T01–T03</div>
-      <div class="lamb-l2-pill">1ST UNIT B · T04–T06</div>
-      <div class="lamb-l2-pill">1ST UNIT C · T07–T09</div>
-      <div class="lamb-l2-pill broll">2ND UNIT · B-ROLL T10–T12</div>
+      <div class="lamb-l2-pill" data-tower="1" title="Jump to Tower T01 (1st Unit A)">1ST UNIT A · T01–T03</div>
+      <div class="lamb-l2-pill" data-tower="4" title="Jump to Tower T04 (1st Unit B)">1ST UNIT B · T04–T06</div>
+      <div class="lamb-l2-pill" data-tower="7" title="Jump to Tower T07 (1st Unit C)">1ST UNIT C · T07–T09</div>
+      <div class="lamb-l2-pill broll" data-tower="10" title="Jump to Tower T10 (2nd Unit B-Roll)">2ND UNIT · B-ROLL T10–T12</div>
     </div>
-    <button class="lamb-l2-dive">🔭 DIVE INTO LEVEL 2 (12-TOWER CONSOLE)</button>
+    <button class="lamb-l2-dive" data-tower="1">⚡ OPEN LAYER 2: NORMAL NODE SCHEMATIC</button>
   `;
 
-  const diveBtn = el.querySelector(".lamb-l2-dive");
-  diveBtn.onclick = (e) => {
-    e.stopPropagation();
-    if (node.subgraph && app.canvas?.openSubgraph) {
-      app.canvas.openSubgraph(node.subgraph, node);
-    }
-  };
+  el.querySelectorAll("[data-tower]").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const t = parseInt(btn.getAttribute("data-tower") || "1", 10);
+      openLayer2Schematic(node, t);
+    };
+  });
 
   node.addDOMWidget("lamb_l2_faceplate", "lamb_l2_faceplate", el, {
     serialize: false,
     hideOnZoom: false,
   });
 
-  // Live refresh armed count every 4s
   setInterval(() => {
     if (!el.isConnected) return;
     const s = countArmedTowers(node);
@@ -228,8 +300,8 @@ function themeNode(node) {
   if (cls === "LAMBDirectorDeck" || cls === "LAMBDailiesWall") {
     node.color = "#0d1b15";
     node.bgcolor = "#08120e";
-  } else if (title.includes("LAMB 12-TOWER STUDIO")) {
-    attachLevel2Faceplate(node);
+  } else if (isEngineCoreHost(node)) {
+    attachEngineCoreFaceplate(node);
   } else if (/DirectorGate/i.test(cls) || /DIRECTOR/i.test(title)) {
     node.color = "#261f0d";
     node.bgcolor = "#120f08";
@@ -247,8 +319,9 @@ function ensureSubgraphHUD() {
   hud.id = "lamb-subgraph-hud";
   hud.className = "lamb-subgraph-hud";
   hud.innerHTML = `
-    <button class="back-btn">⬅ BACK TO LEVEL 1 (DIRECTOR'S DECK)</button>
-    <span class="level-pill" id="lamb-hud-level">LEVEL 2 • 12-TOWER CONSOLE</span>
+    <button class="back-btn">⬅ BACK TO LAYER 1 (EVOLUM STUDIO)</button>
+    <span class="level-pill" id="lamb-hud-level">LAYER 2 • NORMAL NODE SCHEMATIC (12 TOWERS)</span>
+    <span class="skin-pill">Skinned by LAMB</span>
   `;
 
   hud.querySelector(".back-btn").onclick = () => {
@@ -267,12 +340,8 @@ function ensureSubgraphHUD() {
     const active = app.canvas?.graph;
     const isSub = Boolean(active && app.graph && active !== app.graph);
     hud.style.display = isSub ? "flex" : "none";
-    if (isSub) {
-      const pill = hud.querySelector("#lamb-hud-level");
-      const name = active?.name || "";
-      pill.textContent = /T\d{2}|GATE|ENGINE/i.test(name)
-        ? `LEVEL 3 • ${name}`
-        : "LEVEL 2 • 12-TOWER CONSOLE";
+    if (isSub && app.canvas && app.canvas.links_render_mode !== 0) {
+      app.canvas.links_render_mode = 0;
     }
   }, 500);
 }
@@ -282,19 +351,16 @@ app.registerExtension({
   async setup() {
     ensureThemeStyles();
     ensureSubgraphHUD();
-    // Sweep existing nodes on startup & after workflow load
+    enforceStraightPCBLinks();
     setInterval(() => {
       for (const n of app.graph?._nodes || []) {
-        if (n.title?.includes("LAMB 12-TOWER STUDIO")) {
-          attachLevel2Faceplate(n);
+        if (isEngineCoreHost(n)) {
+          attachEngineCoreFaceplate(n);
         }
       }
     }, 1500);
   },
   async nodeCreated(node) {
-    setTimeout(() => themeNode(node), 60);
-  },
-  async loadedGraphNode(node) {
     setTimeout(() => themeNode(node), 60);
   },
 });

@@ -664,6 +664,24 @@ try:
             )
 
         result = build_suggested_prompt(image_path, audio_path, storyboard_paths=sb_paths)
+        try:
+            from .evolum_frontdoor import (
+                format_context_block,
+                load_project_details,
+                read_evolum_image_meta,
+            )
+            disk_meta = read_evolum_image_meta(image_path) if image_path else {}
+            req_meta = body.get("image_meta") if isinstance(body.get("image_meta"), dict) else {}
+            eff_meta = {**disk_meta, **{k: v for k, v in req_meta.items() if v}}
+            req_proj = body.get("project_context") if isinstance(body.get("project_context"), dict) else None
+            eff_proj = req_proj if req_proj is not None else load_project_details()
+            ctx_block = format_context_block(eff_proj, eff_meta)
+            if ctx_block and result.get("ok") and result.get("suggested_prompt"):
+                result["suggested_prompt"] = f"{ctx_block}\n\n{result['suggested_prompt']}"
+            result["image_meta"] = eff_meta
+            result["context_used"] = bool(ctx_block)
+        except Exception:
+            pass
         return web.json_response(result)
 except Exception:
     pass

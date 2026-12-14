@@ -2,6 +2,8 @@ from .director_gate import DirectorGateAutoDuration
 from .storyboard_node import DirectorGateStoryboard
 from .director_deck_node import LAMBDirectorDeck
 from .dailies_wall_node import LAMBDailiesWall
+from . import vast_bridge  # noqa: F401 (registers /lamb/gpu/* routes)
+from . import resolve_exporter  # noqa: F401 (registers /lamb/resolve/export route)
 
 NODE_CLASS_MAPPINGS = {
     "DirectorGateAutoDuration": DirectorGateAutoDuration,

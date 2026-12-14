@@ -1,14 +1,17 @@
 from .director_gate import DirectorGateAutoDuration
 from .storyboard_node import DirectorGateStoryboard
+from .director_deck_node import LAMBDirectorDeck
 
 NODE_CLASS_MAPPINGS = {
     "DirectorGateAutoDuration": DirectorGateAutoDuration,
     "DirectorGateStoryboard": DirectorGateStoryboard,
+    "LAMBDirectorDeck": LAMBDirectorDeck,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "DirectorGateAutoDuration": "Director Gate (Auto-Duration)",
     "DirectorGateStoryboard": "Director's Gate Storyboard Grid",
+    "LAMBDirectorDeck": "LAMB Director's Deck (Level 1 — 12-Shot Console)",
 }
 
 WEB_DIRECTORY = "./web"
